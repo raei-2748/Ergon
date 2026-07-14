@@ -65,5 +65,4 @@ Unexpected files are not included merely because they already exist. The output 
 The tests cover the analytical identity, premium-incidence slopes, cap-before-aggregation ordering, calendar adjacency, sufficient-statistic equivalence, duplicate handling, grid alignment, regime-specific completeness, fixed calibration, exact quote linearity under common resampling, manuscript-linked headline values, and a deterministic end-to-end build in a temporary project.
 
 ## Empirical limits
-
-The quote ranges are scenarios anchored to the pre-2024 spot distribution, not a matched archive of executable contract quotes. Pass-through and risk aversion remain calibrated inputs. Conflicting duplicate timestamps cannot be resolved authoritatively without source revision metadata. Annual intervals are necessarily imprecise because their samples are small, and one-month resampling does not preserve serial dependence.
+The quote ranges are scenarios anchored to the pre-2024 spot distribution rather than a matched archive of executable contract quotes. Pass-through and risk aversion remain calibrated inputs. Conflicting duplicate timestamps cannot be resolved authoritatively without source revision metadata. Annual intervals are necessarily imprecise because their samples are small, and one-month resampling does not preserve serial dependence.
