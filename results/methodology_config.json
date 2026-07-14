@@ -1,0 +1,291 @@
+{
+  "calibration": {
+    "quote_scenarios": [
+      {
+        "quote_rule": "2019-2023 complete-regime-month q10-q90 rounded outward to 25 AUD/MWh; lower bound floored at zero",
+        "quote_step_aud_per_mwh": 25.0,
+        "reference_quote_aud_per_mwh": 100.0,
+        "regime": "evening_peak",
+        "swap_quote_aud_per_mwh": 50.0,
+        "training_spot_median_aud_per_mwh": 108.64338709677419,
+        "training_spot_q10_aud_per_mwh": 53.97833664516129,
+        "training_spot_q90_aud_per_mwh": 214.38072606451615
+      },
+      {
+        "quote_rule": "2019-2023 complete-regime-month q10-q90 rounded outward to 25 AUD/MWh; lower bound floored at zero",
+        "quote_step_aud_per_mwh": 25.0,
+        "reference_quote_aud_per_mwh": 100.0,
+        "regime": "evening_peak",
+        "swap_quote_aud_per_mwh": 75.0,
+        "training_spot_median_aud_per_mwh": 108.64338709677419,
+        "training_spot_q10_aud_per_mwh": 53.97833664516129,
+        "training_spot_q90_aud_per_mwh": 214.38072606451615
+      },
+      {
+        "quote_rule": "2019-2023 complete-regime-month q10-q90 rounded outward to 25 AUD/MWh; lower bound floored at zero",
+        "quote_step_aud_per_mwh": 25.0,
+        "reference_quote_aud_per_mwh": 100.0,
+        "regime": "evening_peak",
+        "swap_quote_aud_per_mwh": 100.0,
+        "training_spot_median_aud_per_mwh": 108.64338709677419,
+        "training_spot_q10_aud_per_mwh": 53.97833664516129,
+        "training_spot_q90_aud_per_mwh": 214.38072606451615
+      },
+      {
+        "quote_rule": "2019-2023 complete-regime-month q10-q90 rounded outward to 25 AUD/MWh; lower bound floored at zero",
+        "quote_step_aud_per_mwh": 25.0,
+        "reference_quote_aud_per_mwh": 100.0,
+        "regime": "evening_peak",
+        "swap_quote_aud_per_mwh": 125.0,
+        "training_spot_median_aud_per_mwh": 108.64338709677419,
+        "training_spot_q10_aud_per_mwh": 53.97833664516129,
+        "training_spot_q90_aud_per_mwh": 214.38072606451615
+      },
+      {
+        "quote_rule": "2019-2023 complete-regime-month q10-q90 rounded outward to 25 AUD/MWh; lower bound floored at zero",
+        "quote_step_aud_per_mwh": 25.0,
+        "reference_quote_aud_per_mwh": 100.0,
+        "regime": "evening_peak",
+        "swap_quote_aud_per_mwh": 150.0,
+        "training_spot_median_aud_per_mwh": 108.64338709677419,
+        "training_spot_q10_aud_per_mwh": 53.97833664516129,
+        "training_spot_q90_aud_per_mwh": 214.38072606451615
+      },
+      {
+        "quote_rule": "2019-2023 complete-regime-month q10-q90 rounded outward to 25 AUD/MWh; lower bound floored at zero",
+        "quote_step_aud_per_mwh": 25.0,
+        "reference_quote_aud_per_mwh": 100.0,
+        "regime": "evening_peak",
+        "swap_quote_aud_per_mwh": 175.0,
+        "training_spot_median_aud_per_mwh": 108.64338709677419,
+        "training_spot_q10_aud_per_mwh": 53.97833664516129,
+        "training_spot_q90_aud_per_mwh": 214.38072606451615
+      },
+      {
+        "quote_rule": "2019-2023 complete-regime-month q10-q90 rounded outward to 25 AUD/MWh; lower bound floored at zero",
+        "quote_step_aud_per_mwh": 25.0,
+        "reference_quote_aud_per_mwh": 100.0,
+        "regime": "evening_peak",
+        "swap_quote_aud_per_mwh": 200.0,
+        "training_spot_median_aud_per_mwh": 108.64338709677419,
+        "training_spot_q10_aud_per_mwh": 53.97833664516129,
+        "training_spot_q90_aud_per_mwh": 214.38072606451615
+      },
+      {
+        "quote_rule": "2019-2023 complete-regime-month q10-q90 rounded outward to 25 AUD/MWh; lower bound floored at zero",
+        "quote_step_aud_per_mwh": 25.0,
+        "reference_quote_aud_per_mwh": 100.0,
+        "regime": "evening_peak",
+        "swap_quote_aud_per_mwh": 225.0,
+        "training_spot_median_aud_per_mwh": 108.64338709677419,
+        "training_spot_q10_aud_per_mwh": 53.97833664516129,
+        "training_spot_q90_aud_per_mwh": 214.38072606451615
+      },
+      {
+        "quote_rule": "2019-2023 complete-regime-month q10-q90 rounded outward to 25 AUD/MWh; lower bound floored at zero",
+        "quote_step_aud_per_mwh": 25.0,
+        "reference_quote_aud_per_mwh": 25.0,
+        "regime": "midday_trough",
+        "swap_quote_aud_per_mwh": 0.0,
+        "training_spot_median_aud_per_mwh": 18.73766,
+        "training_spot_q10_aud_per_mwh": -30.712218,
+        "training_spot_q90_aud_per_mwh": 81.37758227956989
+      },
+      {
+        "quote_rule": "2019-2023 complete-regime-month q10-q90 rounded outward to 25 AUD/MWh; lower bound floored at zero",
+        "quote_step_aud_per_mwh": 25.0,
+        "reference_quote_aud_per_mwh": 25.0,
+        "regime": "midday_trough",
+        "swap_quote_aud_per_mwh": 25.0,
+        "training_spot_median_aud_per_mwh": 18.73766,
+        "training_spot_q10_aud_per_mwh": -30.712218,
+        "training_spot_q90_aud_per_mwh": 81.37758227956989
+      },
+      {
+        "quote_rule": "2019-2023 complete-regime-month q10-q90 rounded outward to 25 AUD/MWh; lower bound floored at zero",
+        "quote_step_aud_per_mwh": 25.0,
+        "reference_quote_aud_per_mwh": 25.0,
+        "regime": "midday_trough",
+        "swap_quote_aud_per_mwh": 50.0,
+        "training_spot_median_aud_per_mwh": 18.73766,
+        "training_spot_q10_aud_per_mwh": -30.712218,
+        "training_spot_q90_aud_per_mwh": 81.37758227956989
+      },
+      {
+        "quote_rule": "2019-2023 complete-regime-month q10-q90 rounded outward to 25 AUD/MWh; lower bound floored at zero",
+        "quote_step_aud_per_mwh": 25.0,
+        "reference_quote_aud_per_mwh": 25.0,
+        "regime": "midday_trough",
+        "swap_quote_aud_per_mwh": 75.0,
+        "training_spot_median_aud_per_mwh": 18.73766,
+        "training_spot_q10_aud_per_mwh": -30.712218,
+        "training_spot_q90_aud_per_mwh": 81.37758227956989
+      },
+      {
+        "quote_rule": "2019-2023 complete-regime-month q10-q90 rounded outward to 25 AUD/MWh; lower bound floored at zero",
+        "quote_step_aud_per_mwh": 25.0,
+        "reference_quote_aud_per_mwh": 25.0,
+        "regime": "midday_trough",
+        "swap_quote_aud_per_mwh": 100.0,
+        "training_spot_median_aud_per_mwh": 18.73766,
+        "training_spot_q10_aud_per_mwh": -30.712218,
+        "training_spot_q90_aud_per_mwh": 81.37758227956989
+      }
+    ],
+    "reference_price_aud_per_mwh": 64.95001175523349,
+    "reference_price_rule": "mean cleaned all-hours price in complete months through 2023, including negative prices"
+  },
+  "configuration": {
+    "alpha_revenue_shares": [
+      0.047850000000000004,
+      0.09570000000000001,
+      0.14354999999999998
+    ],
+    "analysis_years": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "annual_block_months": 1,
+    "betas": [
+      0.0,
+      0.08,
+      0.36
+    ],
+    "bootstrap_draws": 2000,
+    "calibration_end_year": 2023,
+    "energy_operating_cost_shares": [
+      0.05,
+      0.1,
+      0.15
+    ],
+    "etas": [
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "figures_relative_path": "notebooks/outputs/figures",
+    "headline_alpha_revenue_share": 0.14354999999999998,
+    "headline_beta": 0.08,
+    "headline_energy_operating_cost_share": 0.15,
+    "headline_eta": 1.0,
+    "headline_strike_aud_per_mwh": 300.0,
+    "interval_block_days": 7,
+    "interval_minutes": 30,
+    "main_regimes": [
+      "evening_peak",
+      "midday_trough"
+    ],
+    "operating_margin": 0.043,
+    "pooled_block_months": 3,
+    "premium_incidences": [
+      "premium_passed_through",
+      "premium_not_passed_through"
+    ],
+    "price_data_relative_path": "data/dispatch_sa1_2019_2024_30min.csv",
+    "price_floor_aud_per_mwh": -1000.0,
+    "primary_premium_incidence": "premium_passed_through",
+    "project_root": ".",
+    "protected_paper_files": [
+      "paper/main.tex",
+      "paper/main.pdf",
+      "paper/references.bib"
+    ],
+    "quote_quantiles": [
+      0.1,
+      0.9
+    ],
+    "quote_step_aud_per_mwh": 25.0,
+    "regimes": [
+      {
+        "hours": [
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "label": "Evening peak (16:00-20:59)",
+        "name": "evening_peak"
+      },
+      {
+        "hours": [
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "label": "Midday trough (10:00-14:59)",
+        "name": "midday_trough"
+      },
+      {
+        "hours": [
+          10,
+          11
+        ],
+        "label": "Midday trough (10:00-11:59)",
+        "name": "midday_trough_2hr"
+      },
+      {
+        "hours": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "label": "Solar peak (08:00-16:59)",
+        "name": "solar_peak_flottmann"
+      }
+    ],
+    "results_relative_path": "results",
+    "sample_end": "2025-01-01 00:00:00",
+    "sample_start": "2019-01-01 00:00:00",
+    "seed": 20260624,
+    "strikes_aud_per_mwh": [
+      200.0,
+      250.0,
+      300.0,
+      400.0,
+      500.0
+    ]
+  },
+  "data_audit": {
+    "exclusion_rows": 948,
+    "month_coverage_rows": 360,
+    "summary_rows": 43
+  },
+  "inference": {
+    "annual_month_block_length": 1,
+    "bootstrap_draws": 2000,
+    "common_resampling": "each price design is resampled once; quote and economic parameter scenarios transform the same bootstrap moments",
+    "interval_day_block_length": 7,
+    "interval_memory_design": "daily counts, sums and sums of squares are resampled without expanding interval matrices",
+    "pooled_month_block_length": 3,
+    "seed": 20260624
+  },
+  "input_data": {
+    "grain": "one non-intervention SA1 price per period-ending half-hour timestamp",
+    "path": "data/dispatch_sa1_2019_2024_30min.csv",
+    "sample_end_inclusive": "2025-01-01 00:00:00",
+    "sample_start_exclusive": "2019-01-01 00:00:00"
+  },
+  "model": {
+    "boundary": "q* = [phi(F - E[C]) - 0.5 * eta * phi^2 Var(C)] / premium_phi",
+    "cap_settlement": "C_t(K) = min(P_t, K) at half-hour resolution before monthly aggregation",
+    "exposure_loading": "phi = alpha * (1 - beta) / P0",
+    "price_units": "AUD/MWh",
+    "variance_units": "AUD^2/MWh^2"
+  },
+  "schema_version": "2.0",
+  "study": "Distribution-sensitive cap-premium boundary"
+}

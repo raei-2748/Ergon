@@ -65,4 +65,3 @@ The tests cover the analytical identity, premium-incidence slopes, cap-before-ag
 ## Empirical limits
 
 The quote ranges are scenarios anchored to the pre-2024 spot distribution, not a matched archive of executable contract quotes. Pass-through and risk aversion remain calibrated inputs. Conflicting duplicate timestamps cannot be resolved authoritatively without source revision metadata. Annual intervals are necessarily imprecise because their samples are small, and one-month resampling does not preserve serial dependence.
-# Ergon

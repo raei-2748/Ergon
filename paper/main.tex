@@ -1,0 +1,274 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage{natbib}
+\usepackage{mathptmx}
+\usepackage{hyperref}
+\usepackage{ragged2e}
+
+\raggedbottom
+\setlength{\textfloatsep}{22pt plus 4pt minus 4pt}
+\setlength{\intextsep}{22pt plus 4pt minus 4pt}
+\setlength{\abovecaptionskip}{10pt}
+\setlength{\belowcaptionskip}{10pt}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=black
+}
+\urlstyle{same}
+\setlength{\bibsep}{0.35\baselineskip}
+\renewcommand{\bibfont}{\small\raggedright\setlength{\emergencystretch}{3em}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {1.5ex \@plus1ex \@minus.2ex}{-0.5em}{\normalfont\normalsize\itshape}}
+\makeatother
+
+\title{Asymmetric Hedging under Bimodal Electricity Prices}
+\author{Ray Wang}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+
+South Australian food manufacturers face some of the most volatile wholesale electricity prices in the National Electricity Market, which their thin margins and limited ability to pass costs through leave them poorly placed to absorb. When external finance is costly, cash-flow volatility erodes the internal funds available for investment, so hedging carries value beyond its effect on expected cost. The problem with ranking instruments on expected cost or total variance alone is that this can misstate the value of asymmetric protection, since price mass may be distributed differently relative to a cap strike. We compare a price cap with a fixed swap using a mean-inclusive certainty equivalent and derive the maximum cap premium a financially constrained buyer should pay for any given swap quote. Using South Australian wholesale prices from 2019 to 2024, we find that the break-even premium differs across the evening and midday windows associated with the region's bimodal price distribution. At a strike of \$300/MWh, illustrative swap quotes imply break-even cap premiums of $-\$8.24$/MWh in the evening and $\$5.32$/MWh at midday, although both confidence intervals include zero. The observed price distribution and available contract quotes therefore jointly determine the preferred hedge.
+
+
+\end{abstract}
+
+\medskip
+\noindent\textbf{Keywords.} Corporate hedging; financing constraints; certainty equivalent; bimodal price distributions; electricity markets.
+
+\smallskip
+\noindent\textbf{JEL codes.} G32; D81; Q41.
+
+\section{Introduction}\label{sec:introduction}
+South Australian food manufacturers ran on margins of about 4.3 percent in FY23 \citep{oxfordeconomics_afgc_energy_investment_2025}, with energy at roughly 15 percent of operating cost \citep{energygov_food_beverage_manufacturing, oxfordeconomics_afgc_energy_investment_2025}. At that margin, operating cost is about 95.7 percent of revenue, so energy absorbs roughly 14.4 percent of revenue, and a shock of 25 percent to that cost alone strips about 3.6 percentage points and cuts the margin to about 0.7 percent. Since concentrated supermarket buyers leave these firms little room to pass cost shocks into output prices \citep{accc_supermarkets_interim_2024, accc_supermarkets_reforms_2025}, the volatility lands on operating cash flow. The natural response is to hedge. The problem is that hedging rates are low, and the available contracts protect cash flow far less than their nominal cover implies. We show how the bimodal South Australian price distribution and the two ex ante contract quotes jointly determine which contract design protects cash flow best, and why a ranking on variance reduction or expected cost cannot see that difference.
+
+Two features of the South Australian market shape the answer. Variable renewables have pushed the wholesale price distribution into two modes, with negative or near zero prices through the middle of the day \citep{aemo_qed_q4_2024, aer_wholesale_performance_2024, rai_nunn_2020_vre_extremes} and spikes that persist into the evening due to supply scarcity. For a buyer the two tails are not symmetric, since a negative price is a windfall that pays the firm to consume electricity while an evening spike drives the margin toward zero. Given a contract trading ratio of about 0.3 in South Australia against about 6.4 for the National Electricity Market as a whole \citep{aer_soem_2024}, standardised instruments are thin and scarce in the very spike intervals that need protection the most.
+
+The standard way to compare procurement options is on expected cost \citep{smith_stulz_1985}. The issue with that frame is that it prices only the mean of the bill, while the value of internal funds is concave in cash flow once external finance becomes costly \citep{froot_scharfstein_stein_1993}, so variance itself reduces the value of those funds. We evaluate procurement on the concave value of internal funds, which prices that variance through Jensen's inequality, and which we operationalise as a mean inclusive certainty equivalent.
+
+The economic mechanism comes from the shape of the distribution. A cap truncates scarcity spikes above the strike while retaining prices below it, and its relative value depends on the expected capped price, its residual variance, and the two ex ante contract quotes. The observed price distribution determines the break-even cap premium for each swap quote. The firm then prefers the cap when its quoted premium falls below that boundary and the swap when it lies above it.
+The remainder of the paper proceeds as follows. Section~\ref{sec:literature} reviews corporate hedging theory and financing constraints, mean variance hedging and its blindness to distributional shape, and the gap between them. Section~\ref{sec:model} develops the framework. Section~\ref{sec:empirical} describes data and calibration. Section~\ref{sec:results} presents the results. Section~\ref{sec:discussion} discusses implications and limitations, and Section~\ref{sec:conclusion} concludes.
+
+\section{Literature Review}\label{sec:literature}
+
+\paragraph{Corporate Hedging Theory.} Hedging becomes rational when market imperfection makes cash flow variance costly at firm level \citep{smith_stulz_1985}. Under the Modigliani-Miller paradigm, financial policies like hedging are irrelevant to firm value when external finance is frictionless and perfectly elastic, so even the spot price volatility a National Electricity Market (NEM) manufacturer faces, up to a market price cap of \$16{,}600/MWh in the 2023-24 financial year \citep{aemc_reliability_settings_2023}, does not by itself explain why a firm with diversified shareholders would pay for stability \citep{froot_scharfstein_stein_1993}. When external capital costs more than internal funds, the value of the internal cash flow is concave, and cash flow volatility opens a gap between the funds a firm holds and the investment it could undertake. Hedging closes this gap by making internal funds available \citep{smith_stulz_1985}, and the evidence aligns, as more volatility negatively correlates with a firm's volume of investment \citep{minton_schrand_1999,booth_cleary_2006}. The concavity is not uniform, however; the deadweight financing costs in \citet{froot_scharfstein_stein_1993} arise with the probability of distress, and the value of internal funds becomes more pronounced as the firm renegotiates debt terms and liquidates assets as it approaches insolvency.
+
+\paragraph{Energy Hedging with Utility Functions.} The standard tool for optimal hedging in electricity markets is the mean variance objective, which is trading expected profit against variance at a fixed risk aversion \citep{yoon_2000, bessembinder_lemmon_2002, schwenen_neuhoff_2024}. This is the certainty equivalent of Constant Absolute Risk Aversion (CARA) utility when profits are roughly normal, an assumption the heavy tails and skew of electricity prices strain. Risk premia in electricity forward markets are tied to the variance and skewness of the spot distribution \citep{bessembinder_lemmon_2002, schwenen_neuhoff_2024}. The closest prior work applies log utility alongside other utility forms to energy hedging \citep{cotter_hanly_2012}, but it estimates an optimal futures hedge ratio with risk aversion read off the market, whereas our object is the contract design chosen by a financially constrained buyer, so both the criterion and the object differ. No prior work applies a concave investment protection criterion to the procurement decision of an industrial electricity \emph{buyer}, and the mean variance objective is blind to the risk premium that cash flow variance imposes on a financially constrained firm \citep{froot_scharfstein_stein_1993}. That is the gap this paper aims to fill.
+
+Electricity prices are mean reverting and spike prone \citep{deng_2000, huisman_mahieu_2003} because the merit order supply curve acts as a restoring force, with idle generation entering when prices spike and high cost plant exiting when prices collapse, so deviations from the equilibrium dispatch cost are self correcting in a way that equity prices are not. Rising renewable penetration has nevertheless made price extremes in the NEM more frequent \citep{rai_nunn_2020_vre_extremes}, pushing the South Australian wholesale distribution toward bimodality rather than reducing its variance. Forward risk premia track the variance and skewness of the spot distribution \citep{bessembinder_lemmon_2002}, both pronounced in South Australia, and forward contracting in Australia is shaped by an energy only market design \citep{anderson_hu_winchester_2007}. PPAs and fixed swaps often underdeliver against their nominal risk reduction \citep{pena_etal_2024, flottmann_wild_todorova_2024}, and forward liquidity in South Australia is structurally thin \citep{flottmann_simshauser_2025}. What the literature lacks is a criterion for when hedging for stability is warranted, and for why instruments differ in how much they deliver. We derive that criterion next.
+
+
+
+\section{Model}\label{sec:model}
+
+\subsection{Instruments and the Operating Return}
+
+We denote a manufacturer $M_i$ indexed by $i$ and a time interval indexed by $t$. The manufacturer faces a stochastic wholesale spot price $P_t$, the random variable we treat as primitive and whose bimodal shape we document empirically in Section \ref{sec:empirical}, and has an electricity consumption $Q_{it}$. Before that price is realised, the manufacturer chooses among three procurement strategies.
+
+Under the unhedged strategy the manufacturer pays the spot price $P_t$ for its consumption $Q_{it}$, so the full shape of the price distribution, including its favourable low and negative tail and its costly upper tail, passes directly into the firm's operating cash flow.
+
+\paragraph{Hedging instruments.} A fixed swap locks in a forward price $F$ agreed before the interval, so the manufacturer pays $F$ regardless of where $P_t$ settles and its procurement cost is constant. The problem with this protection is that it is symmetric, since the manufacturer forfeits the favourable low and negative realisations of $P_t$ in the same move that removes the costly high ones. A cap is asymmetric by construction. For a strike $K$ set in advance the manufacturer pays $\min(P_t,K)$ plus a premium for the right to that ceiling, so it still pays the lower of $P_t$ and $K$ whenever the spot price falls below the strike, including when $P_t$ is zero or negative, and only the upside above $K$ is removed.
+
+The per unit procurement price under strategy $j$ is expressed as
+\begin{equation}
+p_t^{\,j} =
+\begin{cases}
+P_t & j = \text{unhedged},\\
+F & j = \text{swap},\\
+\min(P_t,K) & j = \text{cap}.
+\end{cases}
+\label{eq:procurement-price}
+\end{equation}
+
+We summarise the cash flow consequence of each strategy through a single return $R_{it}^{\,j}$, the operating cash flow under strategy $j$ as a fraction of the manufacturer's revenue base $B_{it}$. Only the electricity bill varies across strategies. Write $C_t(K)=\min(P_t,K)$ for the interval level capped price. The two hedged returns are
+\begin{equation}
+R_{it}^{\,\text{swap}}=\mu_i-\phi_i F,
+\qquad
+R_{it}^{\,\text{cap}}=\mu_i-\phi_i C_t(K)-\psi_i q,
+\label{eq:operating-return}
+\end{equation}
+where $F$ is the fixed swap quote and $q$ is the fixed cap premium quote, both agreed before $P_t$ is realised and both measured in \$/MWh. The parameter $\alpha_i$ is electricity cost as a share of revenue, $\beta_i$ is the fraction of an electricity cost shock passed through to output price, and $P_0$ is the fixed reference price used to translate a \$/MWh quote into return units. The exposure loading is $\phi_i\equiv\alpha_i(1-\beta_i)/P_0$. It is the part of a wholesale price movement that reaches operating cash flow once pass through is netted out, and it is the channel through which the shape of the price distribution enters the firm's problem.
+
+The loading $\psi_i$ determines the incidence of the fixed cap premium. The primary convention treats the premium as part of the electricity bill and subjects it to the same pass through as the underlying electricity price, so $\psi_i=\phi_i$. The alternative treats it as a financial charge that is not passed through, so $\psi_i=\alpha_i/P_0$. In either case the premium shifts the mean of $R_{it}^{\,\text{cap}}$ without contributing to its variance. We evaluate the two returns through the certainty equivalent defined next in Section \ref{sec:model-ce}.
+
+
+\subsection{Comparing Cap and Swap}\label{sec:model-ce}
+
+A manufacturer does not judge a random return by its average alone since the value of an internal dollar is concave in the firm's own cash position \citep{froot_scharfstein_stein_1993}. The marginal benefit of avoiding distress or funding investment falls as more cash flow arrives. Using Taylor's Expansion to produce that concave value at second order around its mean gives the standard certainty equivalent \citep{pratt_1964,arrow_1965},
+
+\begin{equation}
+CE_i^{\,j} = E\!\left[R_{it}^{\,j}\right] - \frac{1}{2}\,\eta_i\,\mathrm{Var}\!\left(R_{it}^{\,j}\right),
+\label{eq:certainty-equivalent}
+\end{equation}
+where $\eta_i$ is the manufacturer's coefficient of absolute risk aversion. We treat $\eta_i$ as an exogenous, calibrated parameter throughout, following standard practice in this literature, rather than deriving its size from any particular financing cost function. Since the return in equation~\eqref{eq:operating-return} already nets out the cap premium, no separate cost term appears in equation~\eqref{eq:certainty-equivalent}. Intuitively, cap and swap are similar to options and futures respectively, and they are chosen for their asymmetry and availability.
+
+The swap fixes the procurement price at $F$, so $R_{it}^{\,\text{swap}}$ carries no variance and its certainty equivalent is $CE_i^{\,\text{swap}}=\mu_i-\phi_iF$. The cap leaves $C_t(K)$ on the manufacturer's account, so its certainty equivalent keeps a residual variance penalty, $CE_i^{\,\text{cap}}=\mu_i-\phi_iE[C_t(K)]-\psi_iq-\frac{1}{2}\eta_i\phi_i^2\mathrm{Var}(C_t(K))$. Differencing the two cancels the baseline margin $\mu_i$, which is the point of comparing instruments through a difference rather than through their separate levels, and it yields the paper's one testable claim.
+
+\begin{proposition}\label{prop:pricing-boundary}
+Consider a manufacturer choosing between an ex ante fixed swap quote $F$ and a cap at strike $K$ with ex ante premium quote $q$, exposure loading $\phi_i=\alpha_i(1-\beta_i)/P_0$, premium loading $\psi_i$, and absolute risk aversion $\eta_i$. Write $C_t(K)=\min(P_t,K)$. The cap minus swap certainty equivalent is
+\begin{equation}
+\Delta CE_i=\phi_i\left[F-E(C_t(K))\right]-\psi_iq-
+\frac{\eta_i\phi_i^2}{2}\mathrm{Var}(C_t(K)).
+\label{eq:ce-difference}
+\end{equation}
+The cap is preferred when $\Delta CE_i>0$, the swap is preferred when $\Delta CE_i<0$, and the manufacturer is indifferent when $\Delta CE_i=0$.
+\end{proposition}
+
+\begin{proof}
+Substitute $CE_i^{\,\text{swap}}=\mu_i-\phi_iF$ and $CE_i^{\,\text{cap}}=\mu_i-\phi_iE[C_t(K)]-\psi_iq-\frac{1}{2}\eta_i\phi_i^2\mathrm{Var}(C_t(K))$ into $CE_i^{\,\text{cap}}-CE_i^{\,\text{swap}}$. The baseline margin $\mu_i$ cancels directly, and rearranging the remaining terms gives equation~\eqref{eq:ce-difference}.
+\end{proof}
+
+The difference separates the price-distribution terms from the contract quotes. The observed distribution fixes $E[C_t(K)]$ and $\mathrm{Var}(C_t(K))$. The quoted $F$ and $q$ then determine which side of zero the manufacturer occupies.
+
+\begin{corollary}[Break-even cap premium]\label{cor:break-even-premium}
+The maximum cap premium the manufacturer should pay at strike $K$ relative to swap quote $F$ is
+\begin{equation}
+q_i^*(K,F)=\frac{\phi_i}{\psi_i}\left[F-E(C_t(K))\right]
+-\frac{\eta_i\phi_i^2}{2\psi_i}\mathrm{Var}(C_t(K)).
+\label{eq:break-even-premium}
+\end{equation}
+Under the primary passed-through convention $\psi_i=\phi_i$, so this reduces to
+\begin{equation}
+q_i^*(K,F)=F-E(C_t(K))-\frac{\eta_i\phi_i}{2}\mathrm{Var}(C_t(K)).
+\label{eq:break-even-premium-primary}
+\end{equation}
+\end{corollary}
+
+The threshold makes the price boundary explicit. The cap is preferred when $q<q_i^*(K,F)$, the swap is preferred when $q>q_i^*(K,F)$, and the manufacturer is indifferent when $q=q_i^*(K,F)$. Under the alternative incidence convention the same ordering holds with $\psi_i=\alpha_i/P_0$.
+
+
+\section{Data and Methods}\label{sec:empirical}
+
+Every monthly figure and result reported below, in both the evening peak and the midday regime, applies $C_t(K)=\min(P_t,K)$ to each half hourly price before aggregating the settled prices to a calendar month. We commit to the monthly aggregation horizon to mimic a firm's budgets and covenants against the periodic electricity bill, since cash flow volatility is defined against that same billing horizon. Section~\ref{sec:results} reports the raw interval level result alongside the monthly headline as a disclosed sensitivity for each regime, using seven-calendar-day blocks over complete regime days.
+
+The price data are the AEMO dispatch price series for the South Australian region (SA1), 104{,}660 source rows from January 2019 to December 2024. Timestamps are period ending. Records outside the sample or with invalid timestamp, price, or intervention status are excluded, exact duplicates collapse to one record, and every record at a conflicting duplicate timestamp is excluded because the source contains no revision order identifying an authoritative value. The audit finds 38 conflicting timestamps and removes their 76 records. None falls inside either headline regime. Prices are clipped at the administered market floor of $-\$1{,}000$/MWh after duplicate resolution, although no retained value requires clipping. Completeness is then assessed separately using only timestamps relevant to each regime. The evening peak expects 21{,}920 timestamps, observes 21{,}781, and retains 66 complete months while excluding six incomplete months. The midday window expects 21{,}920, observes 21{,}783, and retains 69 complete months while excluding three incomplete months.
+
+The evening peak window is 16:00 to 20:59 and the midday window is 10:00 to 14:59; Section~\ref{sec:robustness} repeats the analysis under two alternative daytime definitions. These are analytical exposure regimes. The swap quotes are transparent scenarios rather than observed historical contracts. Their range spans the 10th to 90th percentiles of 2019 to 2023 complete-regime monthly spot means, rounded outward to \$25/MWh and floored at zero. This gives \$50 to \$225/MWh for evening and \$0 to \$100/MWh for midday. The reference values $F=\$100$/MWh for evening and $F=\$25$/MWh for midday are the nearest points on those grids to the respective pre-2024 median monthly spot means. They are illustrative quote scenarios, not observed market quotes. The cap strike is \$300/MWh unless a sweep varies it, and $q$ is the ex ante cap premium whose break-even value is estimated.
+
+Every pooled confidence interval comes from a moving block bootstrap of the complete-month series at 2{,}000 draws under a fixed seed. A block contains three genuinely consecutive calendar months. An interval count of equal length is not treated as a three-month block when a calendar gap intervenes. Annual and 2024 holdout intervals instead use one-calendar-month resampling because their samples contain only 8 to 12 complete months and missing months leave too few valid three-month blocks. The robustness analysis varies completeness, interval resolution, calendar block length, regime window, strike, energy intensity, pass through, risk aversion, premium incidence, and swap quote.
+
+The exposure loading is $\phi_i=\alpha_i(1-\beta_i)/P_0$, and all three inputs are disclosed here. The cited energy intensity of 0.15 is a share of operating cost. With the operating margin fixed at 0.043, the model's revenue-share parameter is therefore $\alpha=0.15(1-0.043)=0.14355$. The sensitivity inputs $\{0.05,0.10,0.15\}$ as shares of operating cost map to revenue shares $\{0.04785,0.09570,0.14355\}$. The reference price is fixed once at $P_0=\$64.95$/MWh, the mean cleaned all-hours price in complete calendar months from 2019 through 2023, including negative prices. It is not re-estimated by regime, year, holdout sample, or bootstrap draw. The pass through is $\beta=0.08$ at the headline and is swept over $\{0, 0.08, 0.36\}$. No direct measurement of a South Australian food manufacturer's short run pass through exists, so the headline value is derived from contract structure. Output prices are fixed between supplier price reviews six to twelve months apart \citep{accc_supermarkets_interim_2024,accc_supermarkets_reforms_2025}, so the expected fraction of a cost shock passed through within the model's one month billing horizon is the probability that a review falls inside the horizon times the conditional pass through applied at review, which brackets $\beta$ between $\tfrac{1}{12}\times 0.36 = 0.03$ and $\tfrac{1}{6}\times 0.85 = 0.14$. Here 0.36 is the bottom of the low pass through group containing bread, the one food industry in the energy cost pass through estimates of \citet{ganapati2020energy}, and 0.85 is the Australian all industry average of \citet{champion_edmond_hambur_2023}; the headline value 0.08 sits at approximately the midpoint of that band. The swept bounds are the two structural readings of the same evidence, $\beta=0$ because output prices are fixed between reviews so the one month pass through is near zero by design, and $\beta=0.36$ as a medium run upper check drawn from the same measured band, read cautiously since \citet{ganapati2020energy} flag their bread estimates as weakly instrumented. The risk aversion weight in equation~\eqref{eq:certainty-equivalent}, the coefficient of the Arrow Pratt expansion \citep{pratt_1964,arrow_1965}, is calibrated to $\eta_i=1$ at the headline and swept over $\{0.5,1,2,4\}$.
+
+Figure~\ref{fig:bimodal} shows the resulting South Australian SA1 spot price distribution split by regime, 2019 to 2024. Both the evening peak (16:00 to 20:59) and the midday window (10:00 to 14:59) are visibly bimodal, with a mass of near zero and negative prints beside a right tail of scarcity spikes. The midday window carries the heavier negative mass. The evening peak carries the heavier right tail.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{../notebooks/outputs/figures/mini_fig1_bimodal.png}
+\caption{South Australian SA1 spot price distribution by regime, 2019 to 2024, clipped to $[-200,800]$ \$/MWh for display and shown on a log scale. Panel A is the evening peak (16:00 to 20:59); panel B is the midday window (10:00 to 14:59). The dashed line marks zero; the dotted line marks the \$300 cap strike used throughout.}
+\label{fig:bimodal}
+\end{figure}
+
+Table~\ref{tab:descriptives} reports the regime level price statistics behind Figure~\ref{fig:bimodal} and behind every quantity in the mechanism, the spike mass above the strike and the mass at or below zero.
+
+\begin{table}[H]
+\centering
+\caption{Regime level price descriptives, AEMO SA1, 2019 to 2024. Interval statistics are computed on the cleaned half hourly series for each window; monthly statistics use only months complete for that regime.}
+\label{tab:descriptives}
+\begin{tabular}{lrr}
+\toprule
+ & Evening peak & Midday window \\
+\midrule
+Half hourly observations & 21{,}781 & 21{,}783 \\
+Mean (\$/MWh) & 153.5 & 28.6 \\
+Median (\$/MWh) & 91.7 & 16.8 \\
+Share at or below zero (\%) & 7.6 & 41.2 \\
+Share above \$300 (\%) & 6.8 & 2.1 \\
+95th percentile (\$/MWh) & 332.2 & 197.7 \\
+Mean of complete-month window means (\$/MWh) & 145.8 & 25.1 \\
+Complete-month coefficient of variation & 0.76 & 1.98 \\
+Negative monthly means & 0 of 66 & 24 of 69 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results}\label{sec:results}
+
+The empirical object is the break-even cap premium $q^*(K,F)$ rather than a cap minus swap gap evaluated at an imposed premium ratio. Under the primary premium-incidence convention the boundary rises one for one with the ex ante swap quote $F$. A quoted cap premium below the line places the firm in the cap-preferred region, while a quote above it places the firm in the swap-preferred region.
+
+The evening peak is this paper's first reference result. At the \$300 strike and the headline calibration ($\alpha=0.144$, $\beta=0.08$, $\eta=1$), the illustrative quote $F=\$100$/MWh gives $q^*=-\$8.24$/MWh (95\% CI [$-\$22.60$, \$15.05]/MWh). The interval crosses zero. At the point estimate, any non-negative cap premium lies above the boundary and the swap is preferred, but the interval does not distinguish whether a zero premium lies on the cap or swap side.
+
+The midday window (10:00 to 14:59) is this paper's second reference result, reported at the same monthly horizon and headline calibration. The illustrative quote $F=\$25$/MWh gives $q^*=\$5.32$/MWh (95\% CI [$-\$8.34$, \$21.10]/MWh). This interval also crosses zero. At the point estimate a cap quoted below \$5.32/MWh is preferred and one quoted above it is not, but the quote observed by the firm, rather than the sign of the point estimate alone, determines the choice.
+
+\subsection{Robustness}\label{sec:robustness}
+
+\paragraph{Resolution and window width.} At the illustrative reference quotes, moving from the committed monthly horizon to interval resolution changes the evening boundary from $-\$8.24$/MWh to $-\$17.75$/MWh (95\% CI [$-\$24.43$, $-\$9.57$]/MWh), and changes the midday boundary from \$5.32/MWh to $-\$4.81$/MWh (95\% CI [$-\$10.70$, \$2.58]/MWh). Repeating the monthly estimate on a narrower 10:00 to 11:59 trough gives \$2.21/MWh (95\% CI [$-\$11.16$, \$18.59]/MWh). The wider 08:00 to 16:59 solar peak window of \citet{flottmann_wild_todorova_2024} gives $-\$10.65$/MWh (95\% CI [$-\$25.21$, \$5.55]/MWh). The reference result therefore moves with both resolution and the part of the distribution assigned to the regime.
+
+\paragraph{Calibration and premium incidence.} Across the five strikes, the evening point boundary runs from \$2.79/MWh at $K=\$200$/MWh to $-\$12.68$/MWh at $K=\$500$/MWh, while the midday boundary runs from \$7.95/MWh to \$4.12/MWh. Mapping electricity shares of operating cost from 0.05 to 0.15 into the model's revenue-share $\alpha$ moves the evening boundary from $-\$6.44$/MWh to $-\$8.24$/MWh and the midday boundary from \$6.75/MWh to \$5.32/MWh. The pass-through sweep $\beta\in\{0,0.08,0.36\}$ moves the evening boundary from $-\$8.47$/MWh to $-\$7.42$/MWh and the midday boundary from \$5.14/MWh to \$5.97/MWh. Raising $\eta$ from 0.5 to 4 lowers the evening boundary from $-\$6.89$/MWh to $-\$16.30$/MWh and the midday boundary from \$6.39/MWh to $-\$1.09$/MWh. Each corresponding pooled interval crosses zero.
+
+Treating the fixed cap premium as a financial charge that is not passed through changes the reference evening boundary from $-\$8.24$/MWh to $-\$7.58$/MWh (95\% CI [$-\$20.76$, \$13.59]/MWh) and the midday boundary from \$5.32/MWh to \$4.90/MWh (95\% CI [$-\$7.30$, \$20.47]/MWh). Including incomplete months changes the point estimates to $-\$13.40$/MWh and \$1.68/MWh respectively. Varying the pooled calendar block length from one to twelve months leaves each point estimate fixed by construction and changes only its interval; every such interval crosses zero.
+
+\paragraph{Quote range.} Across the evening quote range from \$50 to \$225/MWh, the primary boundary rises from $-\$58.24$/MWh to \$116.76/MWh. Across the midday range from \$0 to \$100/MWh it rises from $-\$19.68$/MWh to \$80.32/MWh. The observed price distribution fixes the intercept, while the actual swap and cap quotes place the firm on one side of the boundary.
+
+\paragraph{Year by year and a 2024 holdout.} Running the monthly specification separately on each sample year shows that neither regime supports an unconditional instrument ranking (Table~\ref{tab:yearbyyear}). At the illustrative evening quote, $q^*$ is positive in 2020 and 2021 and negative in the other four years. At the illustrative midday quote it is positive in 2020, 2021, 2023, and 2024 and negative in 2019 and 2022. The one-month annual intervals are wide, although they sit entirely above or below zero in several years. Holding 2024 out of the $P_0$ and quote-scenario calibration gives $q^*=-\$27.96$/MWh for evening (95\% CI [$-\$60.30$, \$3.10]/MWh) and $q^*=\$19.63$/MWh for midday (95\% CI [$-\$12.39$, \$49.21]/MWh). Both holdout intervals cross zero.
+
+\begin{table}[H]
+\centering
+\caption{Year by year break-even cap premiums at the headline calibration (\$300 strike, $\alpha=0.14355$, $\beta=0.08$, $\eta=1$, 2{,}000 one-calendar-month resamples). Evening uses the illustrative $F=\$100$/MWh quote and midday uses the illustrative $F=\$25$/MWh quote. Boundaries and interval limits are in \$/MWh. The 2024 row is the holdout.}
+\label{tab:yearbyyear}
+\small
+\begin{tabular}{lrrr@{\qquad}rrr}
+\toprule
+ & \multicolumn{3}{c}{Evening peak} & \multicolumn{3}{c}{Midday window} \\
+Year & $q^*$ & CI low & CI high & $q^*$ & CI low & CI high \\
+\midrule
+2019 & $-$16.2 & $-$28.2 & $-$2.7 & $-$38.6 & $-$60.9 & $-$15.1 \\
+2020 & 39.1 & 32.3 & 46.8 & 6.0 & $-$6.9 & 19.1 \\
+2021 & 22.0 & 3.6 & 38.4 & 21.9 & 3.9 & 40.1 \\
+2022 & $-$63.1 & $-$109.0 & $-$17.5 & $-$4.9 & $-$39.4 & 24.0 \\
+2023 & $-$18.7 & $-$47.3 & 9.2 & 28.5 & 6.3 & 49.6 \\
+2024 & $-$28.0 & $-$60.3 & 3.1 & 19.6 & $-$12.4 & 49.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Discussion}\label{sec:discussion}
+
+The result is a buyer-side boundary for a stated price history and set of contractual assumptions. A ranking on variance reduction treats the two tails of the distribution as interchangeable, and a ranking on expected cost prices only the mean of the bill. The mean inclusive certainty equivalent instead makes the capped mean, residual variance, swap quote, and cap premium explicit. Equation~\eqref{eq:break-even-premium} is therefore useful as a decision object. The observed price distribution determines the break-even cap-premium boundary, while the actual contract quotes determine which instrument the firm should choose.
+
+South Australia provides a setting in which price asymmetry and thin contracting markets matter economically. \citet{bessembinder_lemmon_2002} tie forward premia to the distribution of spot prices and the market's capacity to absorb risk. \citet{flottmann_wild_todorova_2024} document higher and less liquid South Australian contract prices than in other NEM regions, consistent with the importance of contract supply \citep{simshauser2015vertical,flottmann_simshauser_2025}. This paper does not estimate matched historical quotes or seller compensation. Its quote ranges are transparent scenarios that show how an observed contract would map into the buyer's pricing boundary.
+
+Caps and fixed swaps themselves do not disturb the physical risk a manufacturer faces. The problem with treating hedging instruments as separate from the underlying energy transition is that they are the mechanism by which a firm converts a physical exposure into a financial one it can choose to bear or lay off. Variable renewable supply pushes the price distribution toward two-sided outcomes, since abundant solar output can drive midday prices toward zero while its absence at dusk leaves scarcity pricing to dispatchable generation, and the ranking this paper derives describes how a firm should choose between symmetric and asymmetric protection against that outcome. Given that South Australia already exhibits this two-sided structure at high renewable penetration, the setting studied here is a case of financial adaptation to an energy system whose physical risk properties are already shifting. Although hedging cannot eliminate the underlying shock, it remains meaningful because it redistributes financial consequences across market agents.
+
+The mechanism may be relevant whenever a buyer faces asymmetric input-price risk and can choose between symmetric and nonlinear protection. Whether it applies in another market depends on the available contracts, premiums, buyer exposure, and seller compensation. Establishing that external relevance requires matched contract and counterparty data, which this paper does not contain.
+
+We can distinguish the reading for the midday finding from the evening one. At the illustrative $F=\$25$/MWh quote its point boundary is positive, while the evening boundary at $F=\$100$/MWh is negative, yet both pooled intervals cross zero. At raw interval resolution the midday boundary becomes negative, and the wider solar peak window moves it further in that direction. Across sample years its sign changes four times. The daytime series therefore supplies evidence about the sensitivity of the boundary to the distribution. It does not supply an instrument ranking without an actual cap premium and swap quote.
+
+The buyer-side boundary does not imply that selling the cap is irrational. A storage operator or generator may earn additional revenue during high-price periods, partly offsetting the cap payout, while the premium may compensate the seller for capital requirements, liquidity risk, collateral, implementation frictions, and tail risk. The cap-preferred region therefore cannot be interpreted as a universal profitability claim; this paper neither estimates seller payoffs nor models market clearing.
+
+\subsection{Limitations}\label{limitations}
+
+The swap quote ranges are scenarios derived from the observed price distribution rather than matched contract archives, so the reference quotes must not be read as evidence of prices available to a buyer. The pass-through range is calibrated from United States manufacturing evidence and an Australian all-industry average because no South Australian food-sector estimate is available. Risk aversion, the operating margin, and $P_0$ are also calibrated rather than estimated jointly with the boundary. Conflicting duplicate timestamps cannot be resolved authoritatively without source revision metadata, so all records at those timestamps are conservatively excluded. Monthly aggregation is retained despite known sensitivity to interval resolution and window definition. Annual samples contain only 8 to 12 complete months, and one-calendar-month resampling does not preserve serial dependence, so the annual and holdout intervals provide weak inference.
+
+\section{Conclusion}\label{sec:conclusion}
+
+For the indexed buyer, a cap exceeds a fixed swap when its quoted premium lies below the break-even boundary implied by the observed capped-price distribution and the ex ante swap quote. Proposition~\ref{prop:pricing-boundary} states this ranking as a closed-form condition. At the illustrative evening quote $F=\$100$/MWh, the boundary is $q^*=-\$8.24$/MWh. At the illustrative midday quote $F=\$25$/MWh, it is $q^*=\$5.32$/MWh. Both pooled confidence intervals cross zero, and both annual series change sign. The evidence therefore does not establish unconditional cap dominance.
+
+Generally, any firm buying an input whose price distribution has grown a second mode, whether from variable renewable supply, congestion, or administered floors and caps, faces the same choice between symmetric and asymmetric protection, and the same statistic describes its boundary. What the paper offers such a firm is a decision object, the break-even cap premium derived from the mean inclusive certainty equivalent of operating cash flow. The price history determines that boundary for each swap quote. The actual cap and swap quotes determine the instrument the firm should choose.
+
+\paragraph{Data availability.} All prices are public AEMO dispatch data for the South Australian region. Every number reported in this paper is computed by a Python pipeline that runs end to end from the raw price file and is orchestrated by \texttt{run\_analysis.py}; the reporting notebook, pipeline source, and derived tables are available from the author.
+
+\section{Acknowledgements}
+
+The author thanks Plinio for mentoring and guidance and Indigo Research Program for offering resources. Price data were obtained from AEMO NEMWEB. In concerns with AI disclosure, the author used AI for coding assistance and grammar proofreading. The paper is independent of institutional funding or grants and does not report any confidential information in its stylised modelling choices. The author has no financial interest in any electricity market or instrument.
+
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

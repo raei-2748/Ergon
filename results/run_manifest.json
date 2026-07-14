@@ -1,0 +1,110 @@
+{
+  "artifacts": [
+    {
+      "bytes": 70644,
+      "path": "notebooks/outputs/figures/mini_fig1_bimodal.png",
+      "sha256": "7011cfaffb0ae4b6b2fbb471acfeecde8bc972bb5ca500275c4e682dc50886b9"
+    },
+    {
+      "bytes": 92735,
+      "path": "notebooks/outputs/figures/regime_data_completeness.png",
+      "sha256": "fe84fe36a711a686eb82f6e35c951c7925648a2ff8d90a731048fc38106b9edc"
+    },
+    {
+      "bytes": 142038,
+      "path": "notebooks/outputs/figures/year_by_year_reference_boundaries.png",
+      "sha256": "b13611fdb3bd388ea0e97797ca5b82549a64eb2b89f6598920725529f05b90b7"
+    },
+    {
+      "bytes": 347653,
+      "path": "results/boundary_results.csv",
+      "sha256": "1bca8673a6295e29a75eecffc6cd5fdb59eb2ebcfec7f3ca446aad6c384475fd"
+    },
+    {
+      "bytes": 3913,
+      "path": "results/data_audit_summary.csv",
+      "sha256": "3ffa30f45d2d39b88d53ff470114bf435ddfee759bc33a56b91d56f1bab0dd01"
+    },
+    {
+      "bytes": 123637,
+      "path": "results/data_exclusions.csv",
+      "sha256": "429e5c0371250f25a979dcbfcae7479e2244c1fd37a39c6707a9599ac5b2cbf0"
+    },
+    {
+      "bytes": 14060,
+      "path": "results/data_month_coverage.csv",
+      "sha256": "c62032c790c157931cbbd689cd3afad893e9853b6e479aba6148f24cd3b7a23c"
+    },
+    {
+      "bytes": 10229,
+      "path": "results/methodology_config.json",
+      "sha256": "cddfa42353bb5d2b99e8982ec64dedbcdfae11b9743b46d9d31f960d06cafd1b"
+    }
+  ],
+  "command": "python run_analysis.py",
+  "configuration": {
+    "path": "results/methodology_config.json",
+    "sha256": "cddfa42353bb5d2b99e8982ec64dedbcdfae11b9743b46d9d31f960d06cafd1b"
+  },
+  "environment": {
+    "matplotlib": "3.10.8",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "python": "3.13.5"
+  },
+  "environment_specification": [
+    {
+      "bytes": 46,
+      "path": "requirements.txt",
+      "sha256": "4a3b8f655b2cbaa5e7a06fea1584c7553e94ef3ff58161798cb4c120fd627c3a"
+    },
+    {
+      "bytes": 128,
+      "path": "environment.yml",
+      "sha256": "fd8f453992c123bbd165191d4a7780940d0fbb47c09672ebaae262856c4396d5"
+    }
+  ],
+  "input_data": {
+    "bytes": 3176049,
+    "path": "data/dispatch_sa1_2019_2024_30min.csv",
+    "sha256": "0b7af56d239d13f4b52048fc482f54795e3d40d32992a9ce68ec3b8e6a837ea6"
+  },
+  "schema_version": "2.0",
+  "source_code": [
+    {
+      "bytes": 437,
+      "path": "ergon/__init__.py",
+      "sha256": "f725d157ee2cda87cfdd6ec50e8ea5abedcc751f12591ab688364feab9010e03"
+    },
+    {
+      "bytes": 26524,
+      "path": "ergon/analysis.py",
+      "sha256": "a1f85d0108067dee85ed5565d404543ce38c97135ffd6256637db18b477ddb93"
+    },
+    {
+      "bytes": 4274,
+      "path": "ergon/config.py",
+      "sha256": "265f5ac9f9779e966edf2d8055a196f9b25be51224758cc808c9fb4ed774a3c1"
+    },
+    {
+      "bytes": 14892,
+      "path": "ergon/data.py",
+      "sha256": "18fcbce94cb54a78f89e0c996584969b1131ffc9b686fbc2f5ace273c680578a"
+    },
+    {
+      "bytes": 11801,
+      "path": "ergon/model.py",
+      "sha256": "54807cc99e7bd92807b2f42e89630f109c793099b9b63a006d6bce05beee5fdd"
+    },
+    {
+      "bytes": 16525,
+      "path": "ergon/reporting.py",
+      "sha256": "1f9e396dfc2657243060ea959190be84428e56223806a5a3959894e111b5ccdf"
+    },
+    {
+      "bytes": 2606,
+      "path": "run_analysis.py",
+      "sha256": "9f20a0f6f6704f37495caf22ce2990bae3e08f0731686dde144cc0191719fdbc"
+    }
+  ]
+}

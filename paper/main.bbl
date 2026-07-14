@@ -1,0 +1,181 @@
+\begin{thebibliography}{28}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Anderson et~al.(2007)Anderson, Hu, and Winchester]{anderson_hu_winchester_2007}
+Edward~J. Anderson, Xinmin Hu, and Donald Winchester.
+\newblock Forward contracts in electricity markets: The australian experience.
+\newblock \emph{Energy Policy}, 35\penalty0 (5):\penalty0 3089--3103, 2007.
+\newblock \doi{10.1016/j.enpol.2006.11.010}.
+
+\bibitem[Arrow(1965)]{arrow_1965}
+Kenneth~J. Arrow.
+\newblock The theory of risk aversion.
+\newblock In \emph{Aspects of the Theory of Risk Bearing}, pages 90--109. Yrjö Jahnssonin Säätiö, Helsinki, 1965.
+
+\bibitem[{Australian Competition and Consumer Commission}(2024)]{accc_supermarkets_interim_2024}
+{Australian Competition and Consumer Commission}.
+\newblock {Supermarkets Inquiry Interim Report: August 2024}.
+\newblock Technical report, Australian Competition and Consumer Commission, September 2024.
+\newblock URL \url{https://www.accc.gov.au/about-us/publications/serial-publications/supermarkets-inquiry-2024-25-reports/supermarkets-inquiry-interim-report-august-2024}.
+
+\bibitem[{Australian Competition and Consumer Commission}(2025)]{accc_supermarkets_reforms_2025}
+{Australian Competition and Consumer Commission}.
+\newblock {ACCC Recommends Supermarket Reforms to Provide Better Outcomes for Consumers and Suppliers}.
+\newblock Media release, March 2025.
+\newblock URL \url{https://www.accc.gov.au/media-release/accc-recommends-supermarket-reforms-to-provide-better-outcomes-for-consumers-and-suppliers}.
+
+\bibitem[{Australian Energy Market Commission}(2023)]{aemc_reliability_settings_2023}
+{Australian Energy Market Commission}.
+\newblock Schedule of reliability settings: Calculation for the 2023--24 financial year.
+\newblock Technical report, Australian Energy Market Commission, February 2023.
+\newblock URL \url{https://www.aemc.gov.au/sites/default/files/2023-02/Schedule\%20of\%20reliability\%20settings\%20-\%20Calculation\%202023-24\%20financial\%20year.pdf}.
+
+\bibitem[{Australian Energy Market Operator}(2025)]{aemo_qed_q4_2024}
+{Australian Energy Market Operator}.
+\newblock {Quarterly Energy Dynamics Q4 2024}.
+\newblock Technical report, Australian Energy Market Operator, January 2025.
+\newblock URL \url{https://aemo.com.au/-/media/files/major-publications/qed/2024/qed-q4-2024.pdf}.
+
+\bibitem[{Australian Energy Regulator}(2024{\natexlab{a}})]{aer_soem_2024}
+{Australian Energy Regulator}.
+\newblock State of the energy market 2024.
+\newblock Technical report, Australian Energy Regulator, 2024{\natexlab{a}}.
+\newblock URL \url{https://www.aer.gov.au/system/files/2025-07/State\%20of\%20the\%20energy\%20market\%202024\%20-\%20Chapter\%202.pdf}.
+\newblock Chapter 2, Section 2.5.2: Contract market liquidity.
+
+\bibitem[{Australian Energy Regulator}(2024{\natexlab{b}})]{aer_wholesale_performance_2024}
+{Australian Energy Regulator}.
+\newblock {Wholesale Electricity Market Performance Report 2024}.
+\newblock Technical report, Australian Energy Regulator, December 2024{\natexlab{b}}.
+\newblock URL \url{https://www.aer.gov.au/publications/reports/performance/wholesale-electricity-market-performance-report-2024}.
+
+\bibitem[{Australian Government}(2026)]{energygov_food_beverage_manufacturing}
+{Australian Government}.
+\newblock {Food and Beverage Manufacturing}.
+\newblock Energy.gov.au sector guide, 2026.
+\newblock URL \url{https://www.energy.gov.au/business/sector-guides/manufacturing/food-and-beverage}.
+\newblock Accessed 24 May 2026.
+
+\bibitem[Bessembinder and Lemmon(2002)]{bessembinder_lemmon_2002}
+Hendrik Bessembinder and Michael~L. Lemmon.
+\newblock Equilibrium pricing and optimal hedging in electricity forward markets.
+\newblock \emph{The Journal of Finance}, 57\penalty0 (3):\penalty0 1347--1382, 2002.
+\newblock \doi{10.1111/1540-6261.00463}.
+
+\bibitem[Booth and Cleary(2006)]{booth_cleary_2006}
+Laurence Booth and Sean Cleary.
+\newblock Cash flow volatility, financial slack, and investment decisions.
+\newblock EFMA 2006 Annual Meetings, Madrid, 2006.
+\newblock URL \url{https://www.efmaefm.org/0EFMAMEETINGS/EFMA\%20ANNUAL\%20MEETINGS/2006-Madrid/papers/305605_full.pdf}.
+\newblock Working paper; URL verified June 2026 (HTTP 200). Published version: China Finance Review 2(1), 2008, pp.~63--86 (no DOI).
+
+\bibitem[Champion et~al.(2023)Champion, Edmond, and Hambur]{champion_edmond_hambur_2023}
+Monique Champion, Chris Edmond, and Jonathan Hambur.
+\newblock Competition, markups, and inflation: Evidence from australian firm-level data.
+\newblock In \emph{RBA Annual Conference 2023: Inflation}, Sydney, 2023. Reserve Bank of Australia.
+\newblock URL \url{https://www.rba.gov.au/publications/confs/2023/pdf/rba-conference-2023-champion-edmond-hambur.pdf}.
+\newblock Conference paper, first draft November 2023.
+
+\bibitem[Cotter and Hanly(2012)]{cotter_hanly_2012}
+John Cotter and Jim Hanly.
+\newblock A utility based approach to energy hedging.
+\newblock \emph{Energy Economics}, 34\penalty0 (3):\penalty0 817--827, 2012.
+\newblock \doi{10.1016/j.eneco.2011.07.009}.
+
+\bibitem[Deng(2000)]{deng_2000}
+Shijie Deng.
+\newblock Stochastic models of energy commodity prices and their applications: Mean-reversion with jumps and spikes.
+\newblock POWER Working Paper PWP-073, University of California Energy Institute, 2000.
+\newblock URL \url{https://haas.berkeley.edu/wp-content/uploads/pwp073.pdf}.
+
+\bibitem[Flottmann et~al.(2024)Flottmann, Wild, and Todorova]{flottmann_wild_todorova_2024}
+Jonty Flottmann, Phillip Wild, and Neda Todorova.
+\newblock Derivatives and hedging practices in the australian national electricity market.
+\newblock \emph{Energy Policy}, 189:\penalty0 114114, 2024.
+\newblock \doi{10.1016/j.enpol.2024.114114}.
+
+\bibitem[Flottmann et~al.(2025)Flottmann, Simshauser, Wild, and Todorova]{flottmann_simshauser_2025}
+Jonty Flottmann, Paul Simshauser, Phillip Wild, and Neda Todorova.
+\newblock The forward market dilemma in energy-only electricity markets.
+\newblock \emph{Energy Economics}, 148:\penalty0 108676, 2025.
+\newblock \doi{10.1016/j.eneco.2025.108676}.
+
+\bibitem[Froot et~al.(1993)Froot, Scharfstein, and Stein]{froot_scharfstein_stein_1993}
+Kenneth~A. Froot, David~S. Scharfstein, and Jeremy~C. Stein.
+\newblock Risk management: Coordinating corporate investment and financing policies.
+\newblock \emph{The Journal of Finance}, 48\penalty0 (5):\penalty0 1629--1658, 1993.
+\newblock \doi{10.1111/j.1540-6261.1993.tb05123.x}.
+
+\bibitem[Ganapati et~al.(2020)Ganapati, Shapiro, and Walker]{ganapati2020energy}
+Sharat Ganapati, Joseph~S. Shapiro, and Reed Walker.
+\newblock Energy cost pass-through in {US} manufacturing: Estimates and implications for carbon taxes.
+\newblock \emph{American Economic Journal: Applied Economics}, 12\penalty0 (2):\penalty0 303--342, 2020.
+\newblock \doi{10.1257/app.20180474}.
+
+\bibitem[Huisman and Mahieu(2003)]{huisman_mahieu_2003}
+Ronald Huisman and Ronald Mahieu.
+\newblock Regime jumps in electricity prices.
+\newblock \emph{Energy Economics}, 25\penalty0 (5):\penalty0 425--434, 2003.
+\newblock \doi{10.1016/S0140-9883(03)00041-0}.
+
+\bibitem[Minton and Schrand(1999)]{minton_schrand_1999}
+Bernadette~A. Minton and Catherine Schrand.
+\newblock The impact of cash flow volatility on discretionary investment and the costs of debt and equity financing.
+\newblock \emph{Journal of Financial Economics}, 54\penalty0 (3):\penalty0 423--460, 1999.
+\newblock \doi{10.1016/S0304-405X(99)00042-2}.
+
+\bibitem[{Oxford Economics Australia}(2025)]{oxfordeconomics_afgc_energy_investment_2025}
+{Oxford Economics Australia}.
+\newblock {Energy and Investment Assessment: Analysis of the Food and Grocery Manufacturing Sector's Energy and Investment Needs}.
+\newblock Technical report, Australian Food and Grocery Council, June 2025.
+\newblock URL \url{https://afgc.org.au/wp-content/uploads/2025/07/OEA-AFGC-Energy-and-investment-assessment-Final-report-15072025.pdf}.
+
+\bibitem[Pe\~na et~al.(2024)Pe\~na, Rodr\'iguez, and Mayoral]{pena_etal_2024}
+Juan~Ignacio Pe\~na, Rosa Rodr\'iguez, and Silvia Mayoral.
+\newblock Hedging renewable power purchase agreements.
+\newblock \emph{Energy Strategy Reviews}, 55:\penalty0 101513, 2024.
+\newblock \doi{10.1016/j.esr.2024.101513}.
+
+\bibitem[Pratt(1964)]{pratt_1964}
+John~W. Pratt.
+\newblock Risk aversion in the small and in the large.
+\newblock \emph{Econometrica}, 32\penalty0 (1/2):\penalty0 122--136, 1964.
+\newblock \doi{10.2307/1913738}.
+
+\bibitem[Rai and Nunn(2020)]{rai_nunn_2020_vre_extremes}
+Alan Rai and Oliver Nunn.
+\newblock On the impact of increasing penetration of variable renewables on electricity spot price extremes in {Australia}.
+\newblock \emph{Economic Analysis and Policy}, 67:\penalty0 67--86, 2020.
+\newblock \doi{10.1016/j.eap.2020.06.001}.
+\newblock URL \url{https://doi.org/10.1016/j.eap.2020.06.001}.
+
+\bibitem[Schwenen and Neuhoff(2024)]{schwenen_neuhoff_2024}
+Sebastian Schwenen and Karsten Neuhoff.
+\newblock Renewable energy and equilibrium hedging in electricity forward markets.
+\newblock \emph{The Energy Journal}, 45\penalty0 (5):\penalty0 105--123, 2024.
+\newblock \doi{10.1177/01956574241241878}.
+
+\bibitem[Simshauser et~al.(2015)Simshauser, Tian, and Whish-Wilson]{simshauser2015vertical}
+Paul Simshauser, Yuan Tian, and Patrick Whish-Wilson.
+\newblock Vertical integration in energy-only electricity markets.
+\newblock \emph{Economic Analysis and Policy}, 48:\penalty0 35--56, 2015.
+\newblock \doi{10.1016/j.eap.2015.09.001}.
+
+\bibitem[Smith and Stulz(1985)]{smith_stulz_1985}
+Clifford~W. Smith and Ren\'e~M. Stulz.
+\newblock The determinants of firms' hedging policies.
+\newblock \emph{The Journal of Financial and Quantitative Analysis}, 20\penalty0 (4):\penalty0 391--405, 1985.
+\newblock \doi{10.2307/2330757}.
+
+\bibitem[Yoon(2000)]{yoon_2000}
+Yong~T. Yoon.
+\newblock A practical mean-variance hedging strategy in the electricity markets.
+\newblock Energy Laboratory Working Paper MIT EL 00-002 WP, Energy Laboratory, Massachusetts Institute of Technology, Cambridge, MA, May 2000.
+\newblock URL \url{https://energy.mit.edu/wp-content/uploads/2000/05/MIT-EL-00-002-WP.pdf}.
+\newblock Submitted to PMAPS 2000, International Conference on Probabilistic Methods Applied to Power Systems.
+
+\end{thebibliography}
