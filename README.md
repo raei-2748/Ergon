@@ -2,7 +2,7 @@
 
 This codebase is a compact, deterministic research pipeline for estimating the break-even cap premium faced by a financially constrained electricity buyer relative to an ex-ante fixed swap quote. Prices, swap quotes, and cap premiums are measured in AUD/MWh. The analysis command never writes to `paper/`.
 
-Note for Plinio: As you may notice, Claude is one of the contributor for this codebase - but the author is accountable for all the code and experiments. The name "Ergon" is a shorthand nickname for this research project.
+Note for Plinio: As you may notice, Claude is one of the contributor for this codebase, which I used to push the github code - but the author is accountable for all the code and experiments. The name "Ergon" is a shorthand nickname for this research project.
 
 ## How to Run This
 
