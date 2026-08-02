@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 
 from .config import ResearchConfig
+from .contemporary import ObservedContractQuote
 from .data import DataAudit
 from .model import (
     BoundaryEstimate,
@@ -41,8 +42,10 @@ class StudyOutputs:
     """All in-memory objects required by the reporting layer."""
 
     audit: DataAudit
+    contemporary_audit: DataAudit | None
     calibration: Calibration
     boundary_results: pd.DataFrame
+    contract_quote_application: pd.DataFrame
     methodology_config: dict[str, Any]
 
 
@@ -635,14 +638,133 @@ def _build_sensitivity_results(
     return rows
 
 
+def _build_contemporary_validation(
+    audit: DataAudit,
+    calibration: Calibration,
+    config: ResearchConfig,
+    contemporary_config: ResearchConfig,
+) -> list[dict[str, object]]:
+    """Evaluate the frozen headline design on the later price sample."""
+
+    engine = _MomentEngine(audit, contemporary_config)
+    rows: list[dict[str, object]] = []
+    sample_end_month = (
+        pd.Timestamp(contemporary_config.sample_end) - pd.Timedelta(nanoseconds=1)
+    ).strftime("%Y-%m")
+    sample = f"{contemporary_config.sample_start[:7]}_to_{sample_end_month}"
+    for regime in config.main_regimes:
+        quote = reference_quote(calibration, regime)
+        moments = engine.monthly(
+            regime=regime,
+            strike_aud_per_mwh=config.headline_strike_aud_per_mwh,
+            years=None,
+            complete_months_only=True,
+            block_months=config.pooled_block_months,
+            seed=_seed_for(config, "contemporary", regime, quote),
+        )
+        rows.append(
+            _result_row(
+                config=config,
+                calibration=calibration,
+                moments=moments,
+                analysis="contemporary_validation",
+                sample=sample,
+                regime=regime,
+                resolution="monthly",
+                sampling_filter="complete_regime_months",
+                strike_aud_per_mwh=config.headline_strike_aud_per_mwh,
+                swap_quote_aud_per_mwh=quote,
+                incidence=config.primary_premium_incidence,  # type: ignore[arg-type]
+                alpha_revenue_share=config.headline_alpha_revenue_share,
+                beta=config.headline_beta,
+                eta=config.headline_eta,
+                notes=(
+                    "out-of-sample validation; 2019-2023 P0 and quote calibration frozen; "
+                    "2025-2026 source is the arithmetic mean of six final five-minute "
+                    "dispatch prices per period-ending half-hour"
+                ),
+            )
+        )
+    return rows
+
+
+def _build_observed_quote_application(
+    engine: _MomentEngine,
+    calibration: Calibration,
+    config: ResearchConfig,
+    quote: ObservedContractQuote,
+) -> tuple[list[dict[str, object]], pd.DataFrame]:
+    """Map an observed base-future price into the boundary without ranking."""
+
+    rows: list[dict[str, object]] = []
+    application_rows: list[dict[str, object]] = []
+    swap_quote = quote.settlement_price_aud_per_mwh
+    for regime in config.main_regimes:
+        moments = engine.monthly(
+            regime=regime,
+            strike_aud_per_mwh=config.headline_strike_aud_per_mwh,
+            years=None,
+            complete_months_only=True,
+            block_months=config.pooled_block_months,
+            seed=_seed_for(config, "observed-quote", regime, swap_quote),
+        )
+        row = _result_row(
+            config=config,
+            calibration=calibration,
+            moments=moments,
+            analysis="observed_quote_application",
+            sample=f"{config.analysis_years[0]}-{config.analysis_years[-1]}",
+            regime=regime,
+            resolution="monthly",
+            sampling_filter="complete_regime_months",
+            strike_aud_per_mwh=config.headline_strike_aud_per_mwh,
+            swap_quote_aud_per_mwh=swap_quote,
+            incidence=config.primary_premium_incidence,  # type: ignore[arg-type]
+            alpha_revenue_share=config.headline_alpha_revenue_share,
+            beta=config.headline_beta,
+            eta=config.headline_eta,
+            notes=(
+                "observed Q1 base-future price used as F; product is not matched to "
+                "the regime windows; no matched cap premium q is available"
+            ),
+        )
+        rows.append(row)
+        application_rows.append(
+            {
+                "quote_date": quote.quote_date.date().isoformat(),
+                "region": quote.region,
+                "product": quote.product,
+                "delivery_year": quote.delivery_year,
+                "delivery_start": quote.delivery_start.date().isoformat(),
+                "delivery_end": quote.delivery_end.date().isoformat(),
+                "observed_swap_quote_aud_per_mwh": swap_quote,
+                "traded_volume_mw": quote.traded_volume_mw,
+                "source": quote.source,
+                "regime": regime,
+                "strike_aud_per_mwh": config.headline_strike_aud_per_mwh,
+                "break_even_cap_premium_aud_per_mwh": row[
+                    "break_even_cap_premium_aud_per_mwh"
+                ],
+                "ci95_low_aud_per_mwh": row["ci95_low_aud_per_mwh"],
+                "ci95_high_aud_per_mwh": row["ci95_high_aud_per_mwh"],
+                "observed_cap_premium_aud_per_mwh": np.nan,
+                "instrument_preference": "not_identified_without_matched_cap_premium",
+                "product_match": "base_future_not_regime_matched",
+            }
+        )
+    return rows, pd.DataFrame(application_rows)
+
+
 def build_methodology_config(
     audit: DataAudit,
     calibration: Calibration,
     config: ResearchConfig,
+    contemporary_audit: DataAudit | None = None,
+    observed_quote: ObservedContractQuote | None = None,
 ) -> dict[str, Any]:
     """Create the human-readable, machine-verifiable methodology record."""
 
-    return {
+    payload = {
         "schema_version": "2.0",
         "study": "Distribution-sensitive cap-premium boundary",
         "input_data": {
@@ -687,9 +809,51 @@ def build_methodology_config(
             "exclusion_rows": len(audit.exclusions),
         },
     }
+    if contemporary_audit is not None:
+        payload["contemporary_validation"] = {
+            "path": config.contemporary_price_data_relative_path,
+            "sample_start_exclusive": config.contemporary_sample_start,
+            "sample_end_inclusive": config.contemporary_sample_end,
+            "aggregation": (
+                "arithmetic mean of six final non-intervention five-minute "
+                "dispatch prices per period-ending half-hour"
+            ),
+            "calibration": "2019-2023 reference price and quote scenarios frozen",
+            "source_series_boundary": (
+                "validation input is separately acquired and is not silently "
+                "appended to the legacy 2019-2024 source series"
+            ),
+            "clean_unique_timestamps": int(
+                contemporary_audit.value("dataset", "clean_unique_timestamps")
+            ),
+        }
+    if observed_quote is not None:
+        payload["observed_contract_application"] = {
+            "path": config.base_contract_data_relative_path,
+            "selection_rule": (
+                "last positive-volume Q1 base-future observation before delivery"
+            ),
+            "quote_date": observed_quote.quote_date.date().isoformat(),
+            "delivery_year": observed_quote.delivery_year,
+            "settlement_price_aud_per_mwh": (
+                observed_quote.settlement_price_aud_per_mwh
+            ),
+            "traded_volume_mw": observed_quote.traded_volume_mw,
+            "identification_limit": (
+                "no matched cap premium is available, so instrument preference "
+                "is not identified"
+            ),
+        }
+    return payload
 
 
-def run_study(audit: DataAudit, config: ResearchConfig) -> StudyOutputs:
+def run_study(
+    audit: DataAudit,
+    config: ResearchConfig,
+    contemporary_audit: DataAudit | None = None,
+    contemporary_config: ResearchConfig | None = None,
+    observed_quote: ObservedContractQuote | None = None,
+) -> StudyOutputs:
     """Run every empirical design once and return one canonical result table."""
 
     calibration = build_calibration(audit, config)
@@ -699,6 +863,26 @@ def run_study(audit: DataAudit, config: ResearchConfig) -> StudyOutputs:
         *_build_annual_results(engine, calibration, config),
         *_build_sensitivity_results(engine, calibration, config),
     ]
+    if contemporary_audit is not None:
+        if contemporary_config is None:
+            raise ValueError("contemporary_config is required with contemporary_audit")
+        rows.extend(
+            _build_contemporary_validation(
+                contemporary_audit,
+                calibration,
+                config,
+                contemporary_config,
+            )
+        )
+    contract_application = pd.DataFrame()
+    if observed_quote is not None:
+        quote_rows, contract_application = _build_observed_quote_application(
+            engine,
+            calibration,
+            config,
+            observed_quote,
+        )
+        rows.extend(quote_rows)
     results = pd.DataFrame(rows)
     results["year"] = pd.array(results["year"], dtype="Int64")
     results = results.sort_values(
@@ -717,5 +901,18 @@ def run_study(audit: DataAudit, config: ResearchConfig) -> StudyOutputs:
         kind="stable",
         na_position="first",
     ).reset_index(drop=True)
-    methodology = build_methodology_config(audit, calibration, config)
-    return StudyOutputs(audit, calibration, results, methodology)
+    methodology = build_methodology_config(
+        audit,
+        calibration,
+        config,
+        contemporary_audit,
+        observed_quote,
+    )
+    return StudyOutputs(
+        audit,
+        contemporary_audit,
+        calibration,
+        results,
+        contract_application,
+        methodology,
+    )

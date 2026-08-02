@@ -1,24 +1,49 @@
 {
   "artifacts": [
     {
-      "bytes": 70644,
+      "bytes": 82597,
+      "path": "notebooks/outputs/figures/contemporary_validation_boundaries.png",
+      "sha256": "7b5d9b3068d324fa226fab462eb23e9ce2ed49bb03416a3621d285601194f8c1"
+    },
+    {
+      "bytes": 64355,
       "path": "notebooks/outputs/figures/mini_fig1_bimodal.png",
-      "sha256": "7011cfaffb0ae4b6b2fbb471acfeecde8bc972bb5ca500275c4e682dc50886b9"
+      "sha256": "d38a6b5618b915b1f0a6e7bd2cd2ac6cc98b3977413fd0190746f57e8606ecf2"
     },
     {
-      "bytes": 92735,
+      "bytes": 85259,
       "path": "notebooks/outputs/figures/regime_data_completeness.png",
-      "sha256": "fe84fe36a711a686eb82f6e35c951c7925648a2ff8d90a731048fc38106b9edc"
+      "sha256": "f2f320b10aa124d6fab75eb019b2db6681078ee8de77ca2ea78cd801adae26b3"
     },
     {
-      "bytes": 142038,
+      "bytes": 130260,
       "path": "notebooks/outputs/figures/year_by_year_reference_boundaries.png",
-      "sha256": "b13611fdb3bd388ea0e97797ca5b82549a64eb2b89f6598920725529f05b90b7"
+      "sha256": "db80c12caad6844c45ff77ecd508fd17b9a7d0073c194133a58f41af382a6b17"
     },
     {
-      "bytes": 347653,
+      "bytes": 349335,
       "path": "results/boundary_results.csv",
-      "sha256": "1bca8673a6295e29a75eecffc6cd5fdb59eb2ebcfec7f3ca446aad6c384475fd"
+      "sha256": "4f8e102d50f3ae5672873a48194fbae0b807a18b49e92aa679abf2e72d380432"
+    },
+    {
+      "bytes": 3888,
+      "path": "results/contemporary_data_audit_summary.csv",
+      "sha256": "3ee107a141b23136c96a68c5c01dd1cdd7797d0dbba936edb861e6eb8ce3def5"
+    },
+    {
+      "bytes": 63,
+      "path": "results/contemporary_data_exclusions.csv",
+      "sha256": "6d6d04c5828985bc23a179ed6b9958b75949a5c6f1de3c70b3d96c50bf60f14b"
+    },
+    {
+      "bytes": 3568,
+      "path": "results/contemporary_data_month_coverage.csv",
+      "sha256": "ad3434f48b370b0980e40f421a0d28773d9f6a9a03c65181991bf819a4c3c185"
+    },
+    {
+      "bytes": 777,
+      "path": "results/contract_quote_application.csv",
+      "sha256": "f2d778c6dc4549cbba947aa6fc33c400e8dde4310fd5915f5c000d8d1b7b6edc"
     },
     {
       "bytes": 3913,
@@ -36,21 +61,21 @@
       "sha256": "c62032c790c157931cbbd689cd3afad893e9853b6e479aba6148f24cd3b7a23c"
     },
     {
-      "bytes": 10229,
+      "bytes": 11641,
       "path": "results/methodology_config.json",
-      "sha256": "cddfa42353bb5d2b99e8982ec64dedbcdfae11b9743b46d9d31f960d06cafd1b"
+      "sha256": "fcfe451ebf9c49b330516a8f5a7483ace3c2ff1c3684a1af524afe5db1335eb3"
     }
   ],
   "command": "python run_analysis.py",
   "configuration": {
     "path": "results/methodology_config.json",
-    "sha256": "cddfa42353bb5d2b99e8982ec64dedbcdfae11b9743b46d9d31f960d06cafd1b"
+    "sha256": "fcfe451ebf9c49b330516a8f5a7483ace3c2ff1c3684a1af524afe5db1335eb3"
   },
   "environment": {
     "matplotlib": "3.10.8",
     "numpy": "2.3.5",
     "pandas": "2.2.3",
-    "python": "3.13.5"
+    "python": "3.12.13"
   },
   "environment_specification": [
     {
@@ -64,27 +89,49 @@
       "sha256": "fd8f453992c123bbd165191d4a7780940d0fbb47c09672ebaae262856c4396d5"
     }
   ],
-  "input_data": {
-    "bytes": 3176049,
-    "path": "data/dispatch_sa1_2019_2024_30min.csv",
-    "sha256": "0b7af56d239d13f4b52048fc482f54795e3d40d32992a9ce68ec3b8e6a837ea6"
-  },
+  "input_data": [
+    {
+      "bytes": 3176049,
+      "path": "data/dispatch_sa1_2019_2024_30min.csv",
+      "sha256": "0b7af56d239d13f4b52048fc482f54795e3d40d32992a9ce68ec3b8e6a837ea6"
+    },
+    {
+      "bytes": 904155,
+      "path": "data/dispatch_sa1_2025_2026_30min.csv",
+      "sha256": "844cce128dd441661674151e9950911ea2e6c813284f5d3c50eabe88374374ae"
+    },
+    {
+      "bytes": 127307,
+      "path": "data/aer_sa_q1_base_contract_prices.csv",
+      "sha256": "282397ba6484e852dcf5012423c65a87fa036bcbbdd07154b994e14fb4db0122"
+    },
+    {
+      "bytes": 8494,
+      "path": "data/contemporary_source_manifest.json",
+      "sha256": "ba17df21280b0437981c99f77d98e43118cedd600eab7b64bceef8a2321db20e"
+    }
+  ],
   "schema_version": "2.0",
   "source_code": [
     {
-      "bytes": 437,
+      "bytes": 572,
       "path": "ergon/__init__.py",
-      "sha256": "f725d157ee2cda87cfdd6ec50e8ea5abedcc751f12591ab688364feab9010e03"
+      "sha256": "bf9e784ff8daeb45f492b9add6eb87d1142e685c236627e20d3642d59fa2face"
     },
     {
-      "bytes": 26524,
+      "bytes": 34484,
       "path": "ergon/analysis.py",
-      "sha256": "a1f85d0108067dee85ed5565d404543ce38c97135ffd6256637db18b477ddb93"
+      "sha256": "34b7c21e284f8b6a08f519d93d0446d1286920feb679c01064e2e60784aa6c0b"
     },
     {
-      "bytes": 4274,
+      "bytes": 5174,
       "path": "ergon/config.py",
-      "sha256": "265f5ac9f9779e966edf2d8055a196f9b25be51224758cc808c9fb4ed774a3c1"
+      "sha256": "28acba30d8c2b84869471f0cf9f99ebf28fb2d067e83e587838ca122104228fa"
+    },
+    {
+      "bytes": 2479,
+      "path": "ergon/contemporary.py",
+      "sha256": "e16c45633bb8e090419f714ee74e12180cd71c348200a861c473f952bbf48ecc"
     },
     {
       "bytes": 14892,
@@ -97,14 +144,19 @@
       "sha256": "54807cc99e7bd92807b2f42e89630f109c793099b9b63a006d6bce05beee5fdd"
     },
     {
-      "bytes": 16525,
+      "bytes": 22750,
       "path": "ergon/reporting.py",
-      "sha256": "1f9e396dfc2657243060ea959190be84428e56223806a5a3959894e111b5ccdf"
+      "sha256": "6b314d19fa151ccf8462ae39ab843b14f94e9364215e17b969692f59dfea2cc8"
     },
     {
-      "bytes": 2606,
+      "bytes": 10234,
+      "path": "tools/acquire_contemporary_sources.py",
+      "sha256": "1e492253488eb78eee4cbac6034c7626e41c4daf533f2e4ca29b3fca1dc1515a"
+    },
+    {
+      "bytes": 3649,
       "path": "run_analysis.py",
-      "sha256": "9f20a0f6f6704f37495caf22ce2990bae3e08f0731686dde144cc0191719fdbc"
+      "sha256": "baff5bef93e818febc97140d66630c48ad19241e3bc4f299c2833e0fd1602462"
     }
   ]
 }

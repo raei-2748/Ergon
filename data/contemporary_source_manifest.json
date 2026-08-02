@@ -1,0 +1,161 @@
+{
+  "acquired_at_utc": "2026-07-25T12:39:44.933394+00:00",
+  "outputs": {
+    "aer_sa_q1_base_contract_prices.csv": {
+      "bytes": 127307,
+      "rows": 1262,
+      "sha256": "282397ba6484e852dcf5012423c65a87fa036bcbbdd07154b994e14fb4db0122"
+    },
+    "dispatch_sa1_2025_2026_30min.csv": {
+      "bytes": 904155,
+      "rows": 26208,
+      "sha256": "844cce128dd441661674151e9950911ea2e6c813284f5d3c50eabe88374374ae"
+    }
+  },
+  "requested_coverage": {
+    "end_month": "2026-06",
+    "start_month": "2025-01"
+  },
+  "schema_version": "1.0",
+  "transformation": {
+    "incomplete_half_hours_excluded": 0,
+    "intervention": 0,
+    "price_aggregation": "arithmetic mean of six final five-minute AEMO DISPATCHPRICE RRP observations assigned to the period-ending half-hour",
+    "region": "SA1"
+  },
+  "upstream_sources": [
+    {
+      "bytes": 2083543,
+      "coverage": "2025-01",
+      "sha256": "b48fb70ed4a9324a35d11f489dc2426a4be25897db763060ff3cd786e42f7adb",
+      "source": "AEMO monthly DISPATCHPRICE archive",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_01/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHPRICE%23FILE01%23202501010000.zip"
+    },
+    {
+      "bytes": 1832344,
+      "coverage": "2025-02",
+      "sha256": "a076493a06195c65d182a4ae1113feb18a83f36cf8344f09cb4a800f1cb98e8b",
+      "source": "AEMO monthly DISPATCHPRICE archive",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_02/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHPRICE%23FILE01%23202502010000.zip"
+    },
+    {
+      "bytes": 2042616,
+      "coverage": "2025-03",
+      "sha256": "0c1e50d56070ea43b97894e1bf04f69cd09cf37cfa83a50dd422fbc38caf94d0",
+      "source": "AEMO monthly DISPATCHPRICE archive",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_03/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHPRICE%23FILE01%23202503010000.zip"
+    },
+    {
+      "bytes": 1958079,
+      "coverage": "2025-04",
+      "sha256": "7e962dbb0cb6d1a6f3d5e6c661b819dd0e2d754e1d3de9197244f0a0f34fd8c8",
+      "source": "AEMO monthly DISPATCHPRICE archive",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_04/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHPRICE%23FILE01%23202504010000.zip"
+    },
+    {
+      "bytes": 2083697,
+      "coverage": "2025-05",
+      "sha256": "4774497dfc619b6233709cd5d605f9d1cc2c1ff96d3474afa1b4bd410e4632e0",
+      "source": "AEMO monthly DISPATCHPRICE archive",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_05/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHPRICE%23FILE01%23202505010000.zip"
+    },
+    {
+      "bytes": 1958539,
+      "coverage": "2025-06",
+      "sha256": "64863dd14a19cc01fdd7083bbbd6b26deb33ff9f296a123a139dd56fd1657c1e",
+      "source": "AEMO monthly DISPATCHPRICE archive",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_06/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHPRICE%23FILE01%23202506010000.zip"
+    },
+    {
+      "bytes": 2287591,
+      "coverage": "2025-07",
+      "sha256": "80f2b3f0ac1f3980235543135d286fcf32b6fd7c3271bb00fd84b9523a33708d",
+      "source": "AEMO monthly DISPATCHPRICE archive",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_07/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHPRICE%23FILE01%23202507010000.zip"
+    },
+    {
+      "bytes": 2385052,
+      "coverage": "2025-08",
+      "sha256": "c0ada57c86cb58fb9078d7a1a95ac8bd7bdb604eda27f59e7f8c718f3396a286",
+      "source": "AEMO monthly DISPATCHPRICE archive",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHPRICE%23FILE01%23202508010000.zip"
+    },
+    {
+      "bytes": 2367457,
+      "coverage": "2025-09",
+      "sha256": "e3bb66eae31cba1c57b552cddd24d951e0a69b45603201145fb7ffe0a3d0f1f5",
+      "source": "AEMO monthly DISPATCHPRICE archive",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHPRICE%23FILE01%23202509010000.zip"
+    },
+    {
+      "bytes": 2451199,
+      "coverage": "2025-10",
+      "sha256": "1fbf83750907e36e3c47306bc13ddcd8bf6561bca06d535c87e7eb03fbb73d41",
+      "source": "AEMO monthly DISPATCHPRICE archive",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_10/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHPRICE%23FILE01%23202510010000.zip"
+    },
+    {
+      "bytes": 2243484,
+      "coverage": "2025-11",
+      "sha256": "5a9cbf8839daa21592c76b1e1d66b1746918ac3088e06276da660bab10de5471",
+      "source": "AEMO monthly DISPATCHPRICE archive",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_11/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHPRICE%23FILE01%23202511010000.zip"
+    },
+    {
+      "bytes": 1967770,
+      "coverage": "2025-12",
+      "sha256": "a049719c97e504f1027d3c97fd393fbf997bf36a421c8683c4c1f4828400ccbb",
+      "source": "AEMO monthly DISPATCHPRICE archive",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHPRICE%23FILE01%23202512010000.zip"
+    },
+    {
+      "bytes": 1887644,
+      "coverage": "2026-01",
+      "sha256": "2812afb973f8de49cbecfe0a5a6b469760e2e4a770eddb12660b0ce9652d5ea9",
+      "source": "AEMO monthly DISPATCHPRICE archive",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_01/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHPRICE%23FILE01%23202601010000.zip"
+    },
+    {
+      "bytes": 1763960,
+      "coverage": "2026-02",
+      "sha256": "0d096b150663e997e2793b0f0378e9497769e20561a4de1feeef88824b5f1482",
+      "source": "AEMO monthly DISPATCHPRICE archive",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_02/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHPRICE%23FILE01%23202602010000.zip"
+    },
+    {
+      "bytes": 2068774,
+      "coverage": "2026-03",
+      "sha256": "a15ea9738a6b277eec852df83600da1899e6a5ea8e3d9a88b9df0af6ee63aa53",
+      "source": "AEMO monthly DISPATCHPRICE archive",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_03/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHPRICE%23FILE01%23202603010000.zip"
+    },
+    {
+      "bytes": 2109457,
+      "coverage": "2026-04",
+      "sha256": "0e14ba2c1f4f0b877dd1361eb507a1d4011a0a4c77f4ff2ef299ad795479f108",
+      "source": "AEMO monthly DISPATCHPRICE archive",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_04/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHPRICE%23FILE01%23202604010000.zip"
+    },
+    {
+      "bytes": 2199797,
+      "coverage": "2026-05",
+      "sha256": "896ea542ca8dc10fe1408e509c53be42bb9dc195e25e4864b2c0759750c2572f",
+      "source": "AEMO monthly DISPATCHPRICE archive",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_05/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHPRICE%23FILE01%23202605010000.zip"
+    },
+    {
+      "bytes": 2264483,
+      "coverage": "2026-06",
+      "sha256": "0f3690f7f51c0e7589491548b826ee39256154124eb5f8c52d678c474db78339",
+      "source": "AEMO monthly DISPATCHPRICE archive",
+      "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_06/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHPRICE%23FILE01%23202606010000.zip"
+    },
+    {
+      "bytes": 21350,
+      "coverage": "Q1 delivery products 2023-2026; data as at 2026-03-31",
+      "sha256": "c10b4ea9d833b4bd9e9aba9ebf25b8b1fc3d85d8f70338759d379815a360a1b6",
+      "source": "AER South Australian Q1 base contract chart data",
+      "url": "https://www.aer.gov.au/sites/default/files/2026-04/AER_Contract%20prices_Daily%20base%20contract%20prices%20and%20volume%20traded%20SA%20Q1%20DATA_2_20260407173814.CSV"
+    }
+  ]
+}

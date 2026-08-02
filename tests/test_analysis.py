@@ -2,11 +2,17 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 import unittest
 
 import numpy as np
 
-from ergon import ResearchConfig, audit_prices, run_study
+from ergon import (
+    ResearchConfig,
+    audit_prices,
+    load_observed_base_quote,
+    run_study,
+)
 from ergon.analysis import sensitivity_specs
 
 
@@ -14,7 +20,24 @@ class CanonicalStudyTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.config = ResearchConfig.default()
-        cls.study = run_study(audit_prices(cls.config), cls.config)
+        contemporary_config = replace(
+            cls.config,
+            sample_start=cls.config.contemporary_sample_start,
+            sample_end=cls.config.contemporary_sample_end,
+        )
+        cls.study = run_study(
+            audit_prices(cls.config),
+            cls.config,
+            audit_prices(
+                contemporary_config,
+                cls.config.contemporary_price_csv,
+            ),
+            contemporary_config,
+            load_observed_base_quote(
+                cls.config.base_contract_csv,
+                cls.config.observed_contract_delivery_year,
+            ),
+        )
         cls.results = cls.study.boundary_results
 
     def test_fixed_calibration_and_quote_ranges(self) -> None:
@@ -31,8 +54,17 @@ class CanonicalStudyTests(unittest.TestCase):
 
     def test_one_canonical_result_table_contains_all_designs(self) -> None:
         counts = self.results["analysis"].value_counts().to_dict()
-        self.assertEqual(counts, {"pooled_grid": 1170, "annual": 156, "sensitivity": 18})
-        self.assertEqual(len(self.results), 1344)
+        self.assertEqual(
+            counts,
+            {
+                "pooled_grid": 1170,
+                "annual": 156,
+                "sensitivity": 18,
+                "contemporary_validation": 2,
+                "observed_quote_application": 2,
+            },
+        )
+        self.assertEqual(len(self.results), 1348)
         self.assertEqual(
             set(self.results.loc[self.results["is_holdout"], "year"].astype(int)),
             {2024},
@@ -104,6 +136,24 @@ class CanonicalStudyTests(unittest.TestCase):
         )
         self.assertNotIn("strike", parameters)
         self.assertNotIn("pass_through", parameters)
+
+    def test_contemporary_inputs_are_audited_and_do_not_overstate_ranking(self) -> None:
+        self.assertEqual(
+            self.study.contemporary_audit.value(
+                "dataset", "clean_unique_timestamps"
+            ),
+            26208,
+        )
+        application = self.study.contract_quote_application
+        self.assertEqual(set(application["quote_date"]), {"2025-12-31"})
+        self.assertTrue(
+            np.allclose(application["observed_swap_quote_aud_per_mwh"], 80.75)
+        )
+        self.assertTrue(np.allclose(application["traded_volume_mw"], 2.0))
+        self.assertEqual(
+            set(application["instrument_preference"]),
+            {"not_identified_without_matched_cap_premium"},
+        )
 
 
 if __name__ == "__main__":
