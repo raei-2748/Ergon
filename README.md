@@ -1,10 +1,8 @@
-# Assymetric Hedging under Bimodal Prices
+# Ergon Mini
 
-This codebase is a research pipeline for estimating the break-even cap premium faced by a financially constrained electricity buyer relative to an ex-ante fixed swap quote. Prices, swap quotes, and cap premiums are measured in AUD/MWh. The analysis command never writes to `paper/`.
+Ergon Mini is a compact, deterministic research pipeline for estimating the break-even cap premium faced by a financially constrained electricity buyer relative to an ex-ante fixed swap quote. Prices, swap quotes, and cap premiums are measured in AUD/MWh. The analysis command never writes to `paper/`.
 
-Note for Plinio: As you may notice, Claude is one of the contributor for this codebase, which I used to push the github code - but the author is accountable for all the code and experiments. The name "Ergon" is a shorthand nickname for this research project.
-
-## How to Run This
+## Complete run
 
 Create the pinned environment, then run the study from the repository root:
 
@@ -20,10 +18,10 @@ The command runs the test suite once, performs one analysis execution, builds ev
 
 The repository follows the order of the research argument.
 
-- `pipeline/data.py` loads the price file, resolves duplicates, checks the half-hour grid, and assesses completeness separately by regime.
-- `pipeline/model.py` contains the cap payoff, exposure mapping, break-even identity, calendar-aware resampling, and sufficient-moment calculations.
-- `pipeline/analysis.py` fixes the calibration, computes each statistical design once, and transforms shared bootstrap moments across quote and economic-parameter scenarios.
-- `pipeline/reporting.py` writes the canonical outputs, generates all figures, validates schemas and identities, and records hashes.
+- `ergon/data.py` loads the price file, resolves duplicates, checks the half-hour grid, and assesses completeness separately by regime.
+- `ergon/model.py` contains the cap payoff, exposure mapping, break-even identity, calendar-aware resampling, and sufficient-moment calculations.
+- `ergon/analysis.py` fixes the calibration, computes each statistical design once, and transforms shared bootstrap moments across quote and economic-parameter scenarios.
+- `ergon/reporting.py` writes the canonical outputs, generates all figures, validates schemas and identities, and records hashes.
 - `run_analysis.py` is the single orchestration command.
 
 The notebook at `notebooks/results.ipynb` is a reporting layer. It reads the generated CSV and JSON files and does not rerun the analysis.
@@ -65,4 +63,5 @@ Unexpected files are not included merely because they already exist. The output 
 The tests cover the analytical identity, premium-incidence slopes, cap-before-aggregation ordering, calendar adjacency, sufficient-statistic equivalence, duplicate handling, grid alignment, regime-specific completeness, fixed calibration, exact quote linearity under common resampling, manuscript-linked headline values, and a deterministic end-to-end build in a temporary project.
 
 ## Empirical limits
-The quote ranges are scenarios anchored to the pre-2024 spot distribution rather than a matched archive of executable contract quotes. Pass-through and risk aversion remain calibrated inputs. Conflicting duplicate timestamps cannot be resolved authoritatively without source revision metadata. Annual intervals are necessarily imprecise because their samples are small, and one-month resampling does not preserve serial dependence.
+
+The quote ranges are scenarios anchored to the pre-2024 spot distribution, not a matched archive of executable contract quotes. Pass-through and risk aversion remain calibrated inputs. Conflicting duplicate timestamps cannot be resolved authoritatively without source revision metadata. Annual intervals are necessarily imprecise because their samples are small, and one-month resampling does not preserve serial dependence.

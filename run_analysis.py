@@ -3,13 +3,20 @@
 from __future__ import annotations
 
 import argparse
+from dataclasses import replace
 import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 
-from ergon import ResearchConfig, audit_prices, publish_study, run_study
+from ergon import (
+    ResearchConfig,
+    audit_prices,
+    load_observed_base_quote,
+    publish_study,
+    run_study,
+)
 from ergon.reporting import sha256
 
 
@@ -55,7 +62,26 @@ def main() -> None:
         _run_tests(config)
 
     audit = audit_prices(config)
-    study = run_study(audit, config)
+    contemporary_config = replace(
+        config,
+        sample_start=config.contemporary_sample_start,
+        sample_end=config.contemporary_sample_end,
+    )
+    contemporary_audit = audit_prices(
+        contemporary_config,
+        config.contemporary_price_csv,
+    )
+    observed_quote = load_observed_base_quote(
+        config.base_contract_csv,
+        config.observed_contract_delivery_year,
+    )
+    study = run_study(
+        audit,
+        config,
+        contemporary_audit,
+        contemporary_config,
+        observed_quote,
+    )
     artifact_count = publish_study(study, config)
 
     after = _protected_hashes(config)
@@ -77,6 +103,18 @@ def main() -> None:
         ],
     ]
     print(reference.to_string(index=False))
+    contemporary = study.boundary_results.loc[
+        study.boundary_results["analysis"].eq("contemporary_validation"),
+        [
+            "regime",
+            "swap_quote_aud_per_mwh",
+            "break_even_cap_premium_aud_per_mwh",
+            "ci95_low_aud_per_mwh",
+            "ci95_high_aud_per_mwh",
+        ],
+    ]
+    print(contemporary.to_string(index=False))
+    print(study.contract_quote_application.to_string(index=False))
     print(
         f"PIPELINE VERIFIED: {artifact_count} declared artifacts; "
         "one analysis execution; manuscript hashes unchanged."

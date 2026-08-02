@@ -27,12 +27,17 @@ RESULT_ARTIFACTS = (
     "data_audit_summary.csv",
     "data_month_coverage.csv",
     "data_exclusions.csv",
+    "contemporary_data_audit_summary.csv",
+    "contemporary_data_month_coverage.csv",
+    "contemporary_data_exclusions.csv",
+    "contract_quote_application.csv",
     "methodology_config.json",
 )
 FIGURE_ARTIFACTS = (
     "mini_fig1_bimodal.png",
     "regime_data_completeness.png",
     "year_by_year_reference_boundaries.png",
+    "contemporary_validation_boundaries.png",
 )
 MANIFEST_NAME = "run_manifest.json"
 
@@ -63,6 +68,69 @@ def _write_tables(study: StudyOutputs, results_dir: Path) -> None:
     study.audit.summary.to_csv(results_dir / "data_audit_summary.csv", index=False)
     study.audit.month_coverage.to_csv(results_dir / "data_month_coverage.csv", index=False)
     study.audit.exclusions.to_csv(results_dir / "data_exclusions.csv", index=False)
+    if study.contemporary_audit is None:
+        pd.DataFrame(
+            columns=["scope", "metric", "value", "unit", "definition"]
+        ).to_csv(results_dir / "contemporary_data_audit_summary.csv", index=False)
+        pd.DataFrame(
+            columns=[
+                "scope",
+                "billing_month",
+                "observed_timestamps",
+                "expected_timestamps",
+                "missing_timestamps",
+                "complete_month",
+            ]
+        ).to_csv(results_dir / "contemporary_data_month_coverage.csv", index=False)
+        pd.DataFrame(
+            columns=[
+                "reason",
+                "scope",
+                "timestamp",
+                "billing_month",
+                "source_row",
+                "details",
+                "action",
+            ]
+        ).to_csv(results_dir / "contemporary_data_exclusions.csv", index=False)
+    else:
+        study.contemporary_audit.summary.to_csv(
+            results_dir / "contemporary_data_audit_summary.csv", index=False
+        )
+        study.contemporary_audit.month_coverage.to_csv(
+            results_dir / "contemporary_data_month_coverage.csv", index=False
+        )
+        study.contemporary_audit.exclusions.to_csv(
+            results_dir / "contemporary_data_exclusions.csv", index=False
+        )
+    if study.contract_quote_application.empty:
+        pd.DataFrame(
+            columns=[
+                "quote_date",
+                "region",
+                "product",
+                "delivery_year",
+                "delivery_start",
+                "delivery_end",
+                "observed_swap_quote_aud_per_mwh",
+                "traded_volume_mw",
+                "source",
+                "regime",
+                "strike_aud_per_mwh",
+                "break_even_cap_premium_aud_per_mwh",
+                "ci95_low_aud_per_mwh",
+                "ci95_high_aud_per_mwh",
+                "observed_cap_premium_aud_per_mwh",
+                "instrument_preference",
+                "product_match",
+            ]
+        ).to_csv(results_dir / "contract_quote_application.csv", index=False)
+    else:
+        study.contract_quote_application.to_csv(
+            results_dir / "contract_quote_application.csv",
+            index=False,
+            float_format="%.15g",
+        )
     _write_json(results_dir / "methodology_config.json", study.methodology_config)
 
 
@@ -177,6 +245,64 @@ def _plot_annual_boundaries(
     plt.close(fig)
 
 
+def _plot_contemporary_validation(
+    study: StudyOutputs,
+    config: ResearchConfig,
+    path: Path,
+) -> None:
+    fig, axes = plt.subplots(1, 2, figsize=(13, 5.5), sharey=False)
+    for axis, regime in zip(axes, config.main_regimes):
+        rows = study.boundary_results.loc[
+            study.boundary_results["regime"].eq(regime)
+            & study.boundary_results["analysis"].isin(
+                ["pooled_grid", "contemporary_validation"]
+            )
+            & study.boundary_results["is_headline_parameters"]
+            & study.boundary_results["is_reference_quote"]
+        ].copy()
+        pooled = rows.loc[rows["analysis"].eq("pooled_grid")].head(1)
+        later = rows.loc[rows["analysis"].eq("contemporary_validation")].head(1)
+        selected = pd.concat([pooled, later], ignore_index=True)
+        if len(selected) == 2:
+            values = selected["break_even_cap_premium_aud_per_mwh"].to_numpy(
+                dtype=float
+            )
+            lower = values - selected["ci95_low_aud_per_mwh"].to_numpy(dtype=float)
+            upper = selected["ci95_high_aud_per_mwh"].to_numpy(dtype=float) - values
+            axis.errorbar(
+                ["2019-2024", "2025-Jun 2026"],
+                values,
+                yerr=np.vstack([lower, upper]),
+                fmt="o",
+                capsize=5,
+                markersize=7,
+            )
+            axis.axhline(0.0, color="black", linewidth=1.0, alpha=0.7)
+        else:
+            axis.text(
+                0.5,
+                0.5,
+                "Contemporary sample not supplied",
+                ha="center",
+                va="center",
+                transform=axis.transAxes,
+            )
+        axis.set_title(
+            f"{config.regime_label(regime)}\n"
+            f"F = {reference_quote(study.calibration, regime):.0f} AUD/MWh"
+        )
+        axis.set_ylabel("Break-even cap premium (AUD/MWh)")
+        axis.grid(axis="y", alpha=0.3)
+    fig.suptitle(
+        "Frozen-calibration out-of-sample validation\n"
+        "95% three-calendar-month bootstrap intervals",
+        y=1.02,
+    )
+    fig.tight_layout()
+    fig.savefig(path, dpi=180, bbox_inches="tight")
+    plt.close(fig)
+
+
 def _write_figures(study: StudyOutputs, config: ResearchConfig, figures_dir: Path) -> None:
     figures_dir.mkdir(parents=True, exist_ok=True)
     _plot_bimodal_distribution(
@@ -193,6 +319,11 @@ def _write_figures(study: StudyOutputs, config: ResearchConfig, figures_dir: Pat
         study,
         config,
         figures_dir / "year_by_year_reference_boundaries.png",
+    )
+    _plot_contemporary_validation(
+        study,
+        config,
+        figures_dir / "contemporary_validation_boundaries.png",
     )
 
 
@@ -314,12 +445,38 @@ def validate_staged_outputs(
 
     for filename in ("data_audit_summary.csv", "data_month_coverage.csv", "data_exclusions.csv"):
         _require((results_dir / filename).stat().st_size > 20, f"audit artifact is empty: {filename}")
+    for filename in (
+        "contemporary_data_audit_summary.csv",
+        "contemporary_data_month_coverage.csv",
+        "contemporary_data_exclusions.csv",
+        "contract_quote_application.csv",
+    ):
+        _require(
+            (results_dir / filename).stat().st_size > 20,
+            f"contemporary artifact is empty: {filename}",
+        )
+    if study.contemporary_audit is not None:
+        contemporary = exported.loc[
+            exported["analysis"].eq("contemporary_validation")
+        ]
+        _require(
+            len(contemporary) == len(config.main_regimes),
+            "contemporary validation must contain one reference row per main regime",
+        )
+    if not study.contract_quote_application.empty:
+        _require(
+            study.contract_quote_application["instrument_preference"]
+            .eq("not_identified_without_matched_cap_premium")
+            .all(),
+            "contract application overstates identification",
+        )
     for filename in FIGURE_ARTIFACTS:
         _validate_png(figures_dir / filename)
 
 
 def _source_files(config: ResearchConfig) -> list[Path]:
     candidates = sorted((config.project_root / "ergon").glob("*.py"))
+    candidates.extend(sorted((config.project_root / "tools").glob("*.py")))
     candidates.append(config.project_root / "run_analysis.py")
     return [path for path in candidates if path.is_file()]
 
@@ -367,11 +524,20 @@ def _write_manifest(
             "pandas": pd.__version__,
             "matplotlib": mpl.__version__,
         },
-        "input_data": {
-            "path": config.price_data_relative_path,
-            "sha256": sha256(config.price_csv),
-            "bytes": config.price_csv.stat().st_size,
-        },
+        "input_data": [
+            {
+                "path": str(path.relative_to(config.project_root)),
+                "sha256": sha256(path),
+                "bytes": path.stat().st_size,
+            }
+            for path in (
+                config.price_csv,
+                config.contemporary_price_csv,
+                config.base_contract_csv,
+                config.contemporary_source_manifest,
+            )
+            if path.is_file()
+        ],
         "configuration": {
             "path": str((config.results_dir / "methodology_config.json").relative_to(config.project_root)),
             "sha256": sha256(staging_results / "methodology_config.json"),
@@ -455,8 +621,10 @@ def verify_manifest(config: ResearchConfig) -> int:
     _require(manifest_path.is_file(), "run manifest is missing")
     manifest = json.loads(manifest_path.read_text())
     _verify_records(config, manifest["artifacts"])
-    input_record = manifest["input_data"]
-    _require(sha256(config.price_csv) == input_record["sha256"], "input-data hash mismatch")
+    input_records = manifest["input_data"]
+    if isinstance(input_records, dict):
+        input_records = [input_records]
+    _verify_records(config, input_records)
     config_record = manifest["configuration"]
     config_path = config.project_root / config_record["path"]
     _require(sha256(config_path) == config_record["sha256"], "configuration hash mismatch")

@@ -1,0 +1,6 @@
+step,effect_$/MWh
+legacy market-anchored baseline,44.16
+less own-fair cap premium,-27.12
+less fixed-contract cost proxy,-16.06
+less profile-matched premium normalization,-2.52
+legacy matched-boundary remainder,-1.54

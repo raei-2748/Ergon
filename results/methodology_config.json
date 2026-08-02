@@ -150,6 +150,7 @@
       2024
     ],
     "annual_block_months": 1,
+    "base_contract_data_relative_path": "data/aer_sa_q1_base_contract_prices.csv",
     "betas": [
       0.0,
       0.08,
@@ -157,6 +158,10 @@
     ],
     "bootstrap_draws": 2000,
     "calibration_end_year": 2023,
+    "contemporary_price_data_relative_path": "data/dispatch_sa1_2025_2026_30min.csv",
+    "contemporary_sample_end": "2026-07-01 00:00:00",
+    "contemporary_sample_start": "2025-01-01 00:00:00",
+    "contemporary_source_manifest_relative_path": "data/contemporary_source_manifest.json",
     "energy_operating_cost_shares": [
       0.05,
       0.1,
@@ -180,6 +185,7 @@
       "evening_peak",
       "midday_trough"
     ],
+    "observed_contract_delivery_year": 2026,
     "operating_margin": 0.043,
     "pooled_block_months": 3,
     "premium_incidences": [
@@ -259,6 +265,15 @@
       500.0
     ]
   },
+  "contemporary_validation": {
+    "aggregation": "arithmetic mean of six final non-intervention five-minute dispatch prices per period-ending half-hour",
+    "calibration": "2019-2023 reference price and quote scenarios frozen",
+    "clean_unique_timestamps": 26208,
+    "path": "data/dispatch_sa1_2025_2026_30min.csv",
+    "sample_end_inclusive": "2026-07-01 00:00:00",
+    "sample_start_exclusive": "2025-01-01 00:00:00",
+    "source_series_boundary": "validation input is separately acquired and is not silently appended to the legacy 2019-2024 source series"
+  },
   "data_audit": {
     "exclusion_rows": 948,
     "month_coverage_rows": 360,
@@ -285,6 +300,15 @@
     "exposure_loading": "phi = alpha * (1 - beta) / P0",
     "price_units": "AUD/MWh",
     "variance_units": "AUD^2/MWh^2"
+  },
+  "observed_contract_application": {
+    "delivery_year": 2026,
+    "identification_limit": "no matched cap premium is available, so instrument preference is not identified",
+    "path": "data/aer_sa_q1_base_contract_prices.csv",
+    "quote_date": "2025-12-31",
+    "selection_rule": "last positive-volume Q1 base-future observation before delivery",
+    "settlement_price_aud_per_mwh": 80.75,
+    "traded_volume_mw": 2.0
   },
   "schema_version": "2.0",
   "study": "Distribution-sensitive cap-premium boundary"

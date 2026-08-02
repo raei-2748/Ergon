@@ -22,10 +22,22 @@ class ResearchConfig:
 
     project_root: Path
     price_data_relative_path: str = "data/dispatch_sa1_2019_2024_30min.csv"
+    contemporary_price_data_relative_path: str = (
+        "data/dispatch_sa1_2025_2026_30min.csv"
+    )
+    base_contract_data_relative_path: str = (
+        "data/aer_sa_q1_base_contract_prices.csv"
+    )
+    contemporary_source_manifest_relative_path: str = (
+        "data/contemporary_source_manifest.json"
+    )
     results_relative_path: str = "results"
     figures_relative_path: str = "notebooks/outputs/figures"
     sample_start: str = "2019-01-01 00:00:00"
     sample_end: str = "2025-01-01 00:00:00"
+    contemporary_sample_start: str = "2025-01-01 00:00:00"
+    contemporary_sample_end: str = "2026-07-01 00:00:00"
+    observed_contract_delivery_year: int = 2026
     calibration_end_year: int = 2023
     interval_minutes: int = 30
     price_floor_aud_per_mwh: float = -1000.0
@@ -71,6 +83,18 @@ class ResearchConfig:
     @property
     def price_csv(self) -> Path:
         return self.project_root / self.price_data_relative_path
+
+    @property
+    def contemporary_price_csv(self) -> Path:
+        return self.project_root / self.contemporary_price_data_relative_path
+
+    @property
+    def base_contract_csv(self) -> Path:
+        return self.project_root / self.base_contract_data_relative_path
+
+    @property
+    def contemporary_source_manifest(self) -> Path:
+        return self.project_root / self.contemporary_source_manifest_relative_path
 
     @property
     def results_dir(self) -> Path:

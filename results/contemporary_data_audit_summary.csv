@@ -1,0 +1,44 @@
+scope,metric,value,unit,definition
+all_hours,complete_months,18,months,months with every expected scope timestamp
+all_hours,conflicting_duplicate_timestamps,0,timestamps,conflicting timestamps falling inside the scope
+all_hours,expected_timestamps,26208,timestamps,expected period-ending timestamps
+all_hours,incomplete_months,0,months,months missing at least one scope timestamp
+all_hours,missing_timestamps,0,timestamps,expected timestamps absent after cleaning
+all_hours,observed_timestamps,26208,timestamps,retained timestamps in the scope
+dataset,clean_unique_timestamps,26208,timestamps,retained unique timestamps
+dataset,conflicting_duplicate_timestamps_excluded,0,timestamps,duplicate timestamps with more than one price
+dataset,duplicate_timestamps,0,timestamps,timestamps represented by more than one row
+dataset,eligible_rows_before_duplicate_resolution,26208,rows,"valid, non-intervention, in-sample rows on the half-hour grid"
+dataset,exact_duplicate_timestamps_collapsed,0,timestamps,duplicate timestamps with one unique price
+dataset,intervention_rows_excluded,0,rows,intervention records after basic validation
+dataset,invalid_price_rows,0,rows,non-numeric prices after valid timestamp parsing
+dataset,invalid_timestamp_rows,0,rows,unparseable timestamps
+dataset,off_grid_timestamp_rows_excluded,0,rows,timestamps not aligned to the expected period-ending grid
+dataset,out_of_sample_rows_excluded,0,rows,otherwise valid timestamps outside the sample
+dataset,prices_clipped_to_market_floor,0,prices,retained prices below -1000 AUD/MWh
+dataset,records_removed_at_conflicting_timestamps,0,rows,all rows removed at conflicting timestamps
+dataset,source_rows,26208,rows,rows in the source CSV
+evening_peak,complete_months,18,months,months with every expected scope timestamp
+evening_peak,conflicting_duplicate_timestamps,0,timestamps,conflicting timestamps falling inside the scope
+evening_peak,expected_timestamps,5460,timestamps,expected period-ending timestamps
+evening_peak,incomplete_months,0,months,months missing at least one scope timestamp
+evening_peak,missing_timestamps,0,timestamps,expected timestamps absent after cleaning
+evening_peak,observed_timestamps,5460,timestamps,retained timestamps in the scope
+midday_trough,complete_months,18,months,months with every expected scope timestamp
+midday_trough,conflicting_duplicate_timestamps,0,timestamps,conflicting timestamps falling inside the scope
+midday_trough,expected_timestamps,5460,timestamps,expected period-ending timestamps
+midday_trough,incomplete_months,0,months,months missing at least one scope timestamp
+midday_trough,missing_timestamps,0,timestamps,expected timestamps absent after cleaning
+midday_trough,observed_timestamps,5460,timestamps,retained timestamps in the scope
+midday_trough_2hr,complete_months,18,months,months with every expected scope timestamp
+midday_trough_2hr,conflicting_duplicate_timestamps,0,timestamps,conflicting timestamps falling inside the scope
+midday_trough_2hr,expected_timestamps,2184,timestamps,expected period-ending timestamps
+midday_trough_2hr,incomplete_months,0,months,months missing at least one scope timestamp
+midday_trough_2hr,missing_timestamps,0,timestamps,expected timestamps absent after cleaning
+midday_trough_2hr,observed_timestamps,2184,timestamps,retained timestamps in the scope
+solar_peak_flottmann,complete_months,18,months,months with every expected scope timestamp
+solar_peak_flottmann,conflicting_duplicate_timestamps,0,timestamps,conflicting timestamps falling inside the scope
+solar_peak_flottmann,expected_timestamps,9828,timestamps,expected period-ending timestamps
+solar_peak_flottmann,incomplete_months,0,months,months missing at least one scope timestamp
+solar_peak_flottmann,missing_timestamps,0,timestamps,expected timestamps absent after cleaning
+solar_peak_flottmann,observed_timestamps,9828,timestamps,retained timestamps in the scope
