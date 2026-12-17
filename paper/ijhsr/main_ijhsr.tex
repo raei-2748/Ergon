@@ -1,0 +1,273 @@
+% IJHSR (Business and Social Sciences) version of Ergon Mini.
+% Base draft written with Claude for Ray to rewrite in his own words.
+% Layout follows the IJHSR research template: Arial-like 10 pt body, single spacing,
+% bold 14 pt headings, bold italic 12 pt subheadings, superscript numbered citations (ACS style).
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[helvet]{sfmath}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage[super,sort&compress,comma]{natbib}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\captionsetup{font={small},labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false,skip=6pt}
+\titleformat{\section}{\fontsize{14}{16}\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt}{8pt}
+\titleformat{\subsection}{\fontsize{12}{14}\bfseries\itshape}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{8pt}{8pt}
+\renewcommand{\bibsection}{\section{References}}
+\setlength{\bibsep}{2pt}
+
+\begin{document}
+
+{\fontsize{16}{19}\bfseries Choosing Between a Price Cap and a Fixed Swap When Electricity Prices Have Two Peaks\par}
+\vspace{8pt}
+Ray Wang (student)\textsuperscript{1*}, [Mentor name] (mentor)\textsuperscript{2}\par
+\textsuperscript{1}[School name, address, city, state, postal code, country]\par
+\textsuperscript{2}[Mentor institution, address, city, state, postal code, country]\par
+\textsuperscript{*}Corresponding author email: [personal email]\par
+
+\section{Abstract}
+
+Food manufacturers in South Australia face some of the most volatile wholesale electricity prices in Australia, and their thin profit margins leave little room to absorb price spikes. They can protect themselves with a fixed price swap, which removes all price movement, or with a price cap, which removes only prices above a chosen strike while keeping the benefit of low and negative prices. This study asks how much a firm should be willing to pay for a cap instead of a swap. Using a certainty equivalent that rewards higher average cash flow and penalizes cash flow volatility, I derive a simple formula for the break-even cap premium, the highest premium at which the cap is still the better choice. I estimate it with South Australian half hourly prices from 2019 to 2024, which show two distinct price peaks. At a strike of 300 Australian dollars per megawatt hour, the break-even premium is about $-8$ dollars in the evening and $+5$ dollars at midday under illustrative swap quotes, but both 95\% confidence intervals include zero and the sign changes from year to year. The results show that no hedge is always best and that the choice depends on the contract prices the firm is offered.
+
+\section{Keywords}
+
+Economics, Financial Economics, Hedging, Electricity Markets, Risk Management
+
+\section{Introduction}
+
+Electricity is a large and unpredictable cost for South Australian food manufacturers. Food manufacturers operated on a profit margin of about 4.3\% in the 2023 financial year, and energy makes up roughly 15\% of their operating cost.\cite{oxfordeconomics_afgc_energy_investment_2025,energygov_food_beverage_manufacturing} At that margin, energy absorbs about 14\% of revenue, so a 25\% rise in the electricity bill alone would cut the margin from 4.3\% to about 0.7\%. These firms also struggle to pass higher costs on to customers, because a small number of large supermarket chains buy most of their output and renegotiate prices only every six to twelve months.\cite{accc_supermarkets_interim_2024,accc_supermarkets_reforms_2025} A price spike therefore lands directly on the firm's cash flow.
+
+The South Australian wholesale market makes this problem unusual. The region gets a very large share of its electricity from wind and solar power. On sunny days, solar output pushes midday prices to zero or below, which means generators pay buyers to take electricity. In the evening, when the sun sets and demand is still high, prices can spike to hundreds or thousands of dollars per megawatt hour (MWh).\cite{aemo_qed_q4_2024,aer_wholesale_performance_2024,rai_nunn_2020_vre_extremes} The result is a price distribution with two peaks, one near zero and one at more normal prices, plus a long tail of very high prices. Statisticians call a distribution like this bimodal.
+
+A firm that wants protection has two common choices. A fixed price swap locks in one price for every unit of electricity, so the bill never moves. A price cap sets a ceiling, called the strike, and the firm pays the market price or the strike, whichever is lower, plus an upfront fee called the premium. The swap removes the bad spikes but also gives up the cheap and negative prices. The cap removes only the spikes. When prices have two peaks, this difference matters, because a large share of the firm's savings sits in the low peak that a swap throws away.
+
+Most past work compares hedges by how much they reduce the variance of costs or by their expected cost.\cite{yoon_2000,bessembinder_lemmon_2002,schwenen_neuhoff_2024} Neither measure fully captures what the low peak is worth to the buyer and what the remaining spikes cost it. This paper instead compares the two contracts with a certainty equivalent, a single number that adds up the average cash flow and a penalty for its volatility. The goal is a practical rule. For any swap price, the rule gives the most a firm should pay for a cap. The rest of the paper reviews why firms hedge, builds the rule step by step with a worked example, estimates it with six years of South Australian price data, and explains what the results do and do not show.
+
+\subsection{Why firms hedge at all}
+
+In a world without frictions, a firm would gain nothing from hedging, because its owners could manage risk themselves.\cite{smith_stulz_1985} In practice, raising money from banks or investors costs more than using cash the firm already has. Froot, Scharfstein and Stein showed that this gap makes cash flow volatility costly.\cite{froot_scharfstein_stein_1993} A bad month can force a firm to cancel investment or borrow at a high rate, and a good month does not fully make up for it. Studies of real firms agree that more volatile cash flows go with lower investment.\cite{minton_schrand_1999,booth_cleary_2006} Hedging is valuable because it keeps cash available when the firm needs it.
+
+\subsection{What is missing}
+
+Electricity hedging research usually uses a mean variance rule, which trades expected profit against variance.\cite{yoon_2000,bessembinder_lemmon_2002} Prices in electricity markets tend to return to normal after a spike, but the spikes themselves are large and frequent.\cite{deng_2000,huisman_mahieu_2003} The closest earlier study applies several utility functions to energy hedging, but it looks at how many futures contracts a trader should hold, not at which contract a buyer should choose.\cite{cotter_hanly_2012} Australian studies also show that swaps and similar contracts often reduce risk less than their size suggests, and that South Australian contract markets are thin.\cite{pena_etal_2024,flottmann_wild_todorova_2024,flottmann_simshauser_2025} Only about 0.3 units of contracts trade in South Australia for every unit of electricity demand, against about 6.4 for the national market as a whole.\cite{aer_soem_2024} To my knowledge, no study gives an electricity buyer a simple pricing rule for choosing between a cap and a swap when prices have two peaks. That is the gap this paper aims to fill.
+
+\section{Methods}
+
+\subsection{The two contracts}
+
+Let $P_t$ be the wholesale price in period $t$, in Australian dollars per MWh. Under a swap the firm pays a fixed price $F$ agreed in advance. Under a cap with strike $K$ the firm pays $\min(P_t, K)$, the market price or the strike, whichever is lower, plus a premium $q$ per MWh agreed in advance. I write the capped price as $C_t = \min(P_t, K)$. The swap price never varies. The capped price still moves, but only below $K$.
+
+\subsection{From electricity prices to profit}
+
+A change in the electricity price does not hit the firm's profit one for one. Three numbers translate it. The first, $\alpha$, is electricity cost as a share of revenue. The second, $\beta$, is the share of a cost increase the firm can pass on to customers within a month. The third, $P_0$, is a reference price that converts dollars per MWh into a share of revenue. Together they give the exposure loading
+\begin{equation}
+\phi = \frac{\alpha(1-\beta)}{P_0},
+\label{eq:phi}
+\end{equation}
+which measures how much profit, as a share of revenue, the firm loses when the electricity price rises by one dollar per MWh.
+
+\subsection{Comparing the contracts with a certainty equivalent}
+
+A risky cash flow is worth less to the firm than a guaranteed cash flow with the same average, because of the financing costs described above. The certainty equivalent (CE) is the guaranteed amount the firm would accept in place of a risky one. A standard approximation is\cite{pratt_1964,arrow_1965}
+\begin{equation}
+CE = E[R] - \frac{\eta}{2}\,\mathrm{Var}(R),
+\label{eq:ce}
+\end{equation}
+where $R$ is the firm's operating return, $E[R]$ is its average, $\mathrm{Var}(R)$ is its variance, and $\eta$ measures how strongly the firm dislikes volatility. A larger $\eta$ means a bigger penalty for each unit of variance.
+
+Under the swap, the electricity cost is fixed, so the return has no variance. Under the cap, the return still moves with $C_t$. Subtracting the swap's CE from the cap's CE, the parts of profit that do not depend on electricity cancel, and the difference is
+\begin{equation}
+\Delta CE = \phi\big(F - E[C_t]\big) - \phi\, q - \frac{\eta\,\phi^2}{2}\,\mathrm{Var}(C_t).
+\label{eq:delta}
+\end{equation}
+The first term is the average saving from paying the capped price instead of the swap price. The second is the cost of the premium. The third is the penalty for the volatility the cap leaves in place. The firm should choose the cap when $\Delta CE$ is positive.
+
+Setting $\Delta CE = 0$ and solving for $q$ gives the highest premium the firm should accept,
+\begin{equation}
+q^{*} = F - E[C_t] - \frac{\eta\,\phi}{2}\,\mathrm{Var}(C_t).
+\label{eq:qstar}
+\end{equation}
+This is the break-even cap premium. If a seller offers a cap for less than $q^{*}$, the cap is the better deal. If the premium is above $q^{*}$, the swap is better. Equation~\ref{eq:qstar} needs only the average and the variance of the capped price, which the price data provide, and the two contract prices, which the market provides. Because $F$ enters with a coefficient of one, the boundary rises by one dollar for every dollar increase in the swap price.
+
+\subsection{A worked example}
+
+Suppose the price over three months is $-20$, $80$ and $600$ dollars per MWh, the swap price is $F = 150$, and a cap has strike $K = 300$ and premium $q = 10$ (Table~\ref{tab:example}). Without a hedge, the firm pays 220 on average but faces a 600 dollar month. With the swap it pays 150 every month. With the cap it pays $-10$, $90$ and $310$, which averages 130. The capped prices $-20$, $80$ and $300$ have an average of 120 and a variance of about 17{,}867. Using the calibration described below ($\phi \approx 0.00203$ and $\eta = 1$), the volatility penalty is $\tfrac{1}{2}\times 0.00203 \times 17{,}867 \approx 18.2$, so $q^{*} = 150 - 120 - 18.2 = 11.8$. The offered premium of 10 is below 11.8, so the cap is the better choice in this example. If the premium were 15, the swap would win, even though the cap is still cheaper on average.
+
+\begin{table}[H]
+\caption{Monthly electricity cost per MWh in the worked example. The cap has a strike of 300 and a premium of 10 dollars per MWh; the swap is fixed at 150 dollars per MWh. All values are in Australian dollars per MWh.}
+\label{tab:example}
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+ & Month 1 & Month 2 & Month 3 & Average \\
+\midrule
+Market price (no hedge) & $-20$ & 80 & 600 & 220 \\
+Swap & 150 & 150 & 150 & 150 \\
+Cap ($\min(P,300) + 10$) & $-10$ & 90 & 310 & 130 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Data}
+
+I use the public half hourly wholesale price series for South Australia published by the Australian Energy Market Operator (AEMO), from January 2019 to December 2024. The raw file has 104{,}660 rows. I removed exact duplicate rows and dropped all 76 rows at 38 timestamps where two different prices were reported for the same time, since the source does not say which one is correct. None of these fell inside the two time windows studied.
+
+I study two daily windows. The evening peak runs from 16:00 to 20:59, when solar output fades and spikes are common. The midday window runs from 10:00 to 14:59, when solar output is highest and prices are often negative. For each window I add up the capped half hourly prices into calendar months, since firms budget and pay bills monthly, and I keep only months with no missing data. This leaves 66 complete months for the evening and 69 for midday.
+
+Figure~\ref{fig:bimodal} shows the price distribution in each window, and Table~\ref{tab:descriptives} summarizes it. Both windows have a cluster of prices at or below zero and a long tail of spikes. In the evening, 6.8\% of prices are above the 300 dollar strike. At midday, 41.2\% of prices are at or below zero.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_bimodal.png}
+\caption{South Australian wholesale prices have a cluster near or below zero and a long tail of spikes in both windows, 2019 to 2024. Bars count half hourly prices on a log scale, clipped to $-200$ to 800 dollars per MWh for display. The dashed line marks zero and the dotted line marks the 300 dollar strike. Created in Python (matplotlib) from AEMO data with code written with assistance from Claude (Anthropic).}
+\label{fig:bimodal}
+\end{figure}
+
+\begin{table}[H]
+\caption{The evening window has more spikes above the strike and the midday window has far more prices at or below zero. Statistics use cleaned half hourly AEMO prices for South Australia, 2019 to 2024; CV is the coefficient of variation (standard deviation divided by the mean) of complete monthly averages. Prices are in Australian dollars per MWh.}
+\label{tab:descriptives}
+\centering
+\small
+\begin{tabular}{lrr}
+\toprule
+ & Evening peak & Midday window \\
+\midrule
+Mean price & 153.5 & 28.6 \\
+Median price & 91.7 & 16.8 \\
+Share at or below zero (\%) & 7.6 & 41.2 \\
+Share above 300 (\%) & 6.8 & 2.1 \\
+Monthly CV & 0.76 & 1.98 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Calibration}
+
+I set the electricity share of operating cost to 0.15, which is 0.144 of revenue at a 4.3\% margin.\cite{oxfordeconomics_afgc_energy_investment_2025} The pass through share is $\beta = 0.08$. No direct estimate exists for South Australian food manufacturers, so I take the middle of a range built from supermarket price review cycles and published pass through estimates.\cite{accc_supermarkets_interim_2024,ganapati2020energy,champion_edmond_hambur_2023} The reference price is $P_0 = 64.95$ dollars per MWh, the average all hours price from 2019 to 2023. Together these give $\phi \approx 0.00203$. I set $\eta = 1$ and later test other values. The cap strike is 300 dollars per MWh.
+
+South Australian contract prices are not publicly available, so I use illustrative swap prices close to the typical monthly price in each window, $F = 100$ for the evening and $F = 25$ for midday. I also report $q^{*}$ across a range of swap prices, from 50 to 225 for the evening and from 0 to 100 for midday.
+
+\subsection{Measuring uncertainty}
+
+Six years of monthly data is a small sample, so I use a bootstrap to measure how much $q^{*}$ could change by chance. The computer builds 2{,}000 new six year histories by drawing blocks of three consecutive months from the real data, with replacement, and recalculates $q^{*}$ each time. Using blocks keeps the pattern of neighboring months together. The middle 95\% of the 2{,}000 results forms the confidence interval.
+
+\section{Results and Discussion}
+
+\subsection{The break-even premium}
+
+In the evening window, at a swap price of 100, the break-even premium is $q^{*} = -8.24$ dollars per MWh, with a 95\% confidence interval from $-22.60$ to $15.05$. A negative $q^{*}$ means that at this swap price the firm would need to be paid to take the cap, so at the point estimate the swap is better. In the midday window, at a swap price of 25, $q^{*} = 5.32$, with an interval from $-8.34$ to $21.10$. Here a cap with a premium below about 5 dollars would beat the swap.
+
+Both intervals include zero. This means the data cannot rule out that a free cap and the swap are equally good, and the paper cannot claim that one contract always wins. What the data do show is where the boundary sits. Figure~\ref{fig:decision} draws equation~\ref{eq:qstar} across the full range of swap prices. Any pair of offered prices, a swap price and a cap premium, is a single point on this chart. If the point is below the line, the cap is better. If it is above the line, the swap is better.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_decision_rule.png}
+\caption{The break-even cap premium rises one for one with the swap price, so the contract prices a firm is offered decide which hedge it should choose. The solid line is $q^{*}$ from equation 4 at a 300 dollar strike, the gray band is its 95\% block bootstrap interval, and the dot marks the illustrative swap price. Below the line the cap is preferred and above it the swap is preferred. Created in Python (matplotlib) from the study's results with code written with assistance from Claude (Anthropic).}
+\label{fig:decision}
+\end{figure}
+
+Most of the difference between the two windows comes from the first term of equation~\ref{eq:qstar}, the gap between the swap price and the average capped price. At the main calibration the volatility penalty is only a few dollars per MWh in each window, because monthly averaging smooths out much of the half hourly variation. The sign of $q^{*}$ therefore depends mainly on whether the swap price sits above or below the average capped price, which is another reason the actual quotes matter so much.
+
+\subsection{Year by year results}
+
+Splitting the sample by year shows that the answer changes over time (Table~\ref{tab:yearbyyear}). In the evening, $q^{*}$ is positive in 2020 and 2021 and negative in the other four years. At midday it is positive in four years and negative in 2019 and 2022. The 2022 evening value of $-63.1$ comes from a year in which average evening prices rose far above the illustrative swap price of 100. Each annual estimate rests on only 8 to 12 months, so these intervals are wide and should be read with care. When 2024 is held out and treated as a new year, the estimates are $-27.96$ for the evening and $19.63$ for midday, and both intervals again include zero.
+
+\begin{table}[H]
+\caption{The break-even cap premium changes sign across years in both windows. Values are $q^{*}$ in Australian dollars per MWh at a 300 dollar strike, with $F = 100$ for the evening and $F = 25$ for midday; CI low and CI high are the limits of a 95\% interval from 2{,}000 one month resamples. 2024 is the holdout year.}
+\label{tab:yearbyyear}
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Evening peak} & \multicolumn{3}{c}{Midday window} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Year & $q^{*}$ & CI low & CI high & $q^{*}$ & CI low & CI high \\
+\midrule
+2019 & $-16.2$ & $-28.2$ & $-2.7$ & $-38.6$ & $-60.9$ & $-15.1$ \\
+2020 & 39.1 & 32.3 & 46.8 & 6.0 & $-6.9$ & 19.1 \\
+2021 & 22.0 & 3.6 & 38.4 & 21.9 & 3.9 & 40.1 \\
+2022 & $-63.1$ & $-109.0$ & $-17.5$ & $-4.9$ & $-39.4$ & 24.0 \\
+2023 & $-18.7$ & $-47.3$ & 9.2 & 28.5 & 6.3 & 49.6 \\
+2024 & $-28.0$ & $-60.3$ & 3.1 & 19.6 & $-12.4$ & 49.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Robustness}
+
+I repeated the estimate under different assumptions (Table~\ref{tab:robust}). Raising the strike makes the cap less attractive in the evening, because more spikes stay on the firm's bill. A firm that dislikes volatility more (a higher $\eta$) values the cap less, because the cap leaves some variance and the swap leaves none. Changing the electricity share or the pass through rate moves the boundary by less than two dollars. Using every half hour instead of monthly totals lowers both values, and the midday value turns negative. In every pooled case the 95\% interval includes zero, so none of these choices changes the main conclusion.
+
+\begin{table}[H]
+\caption{Changing the assumptions moves the break-even premium but does not produce a case where one contract always wins. Values are $q^{*}$ in Australian dollars per MWh, with $F = 100$ for the evening and $F = 25$ for midday. Each row changes one assumption from the main case; $K$ is the strike, $\eta$ is risk aversion, and $\beta$ is pass through.}
+\label{tab:robust}
+\centering
+\small
+\begin{tabular}{lrr}
+\toprule
+Case & Evening peak & Midday window \\
+\midrule
+Main case ($K=300$, $\eta=1$, $\beta=0.08$, monthly) & $-8.24$ & 5.32 \\
+Strike $K = 200$ & 2.79 & 7.95 \\
+Strike $K = 500$ & $-12.68$ & 4.12 \\
+Risk aversion $\eta = 0.5$ & $-6.89$ & 6.39 \\
+Risk aversion $\eta = 4$ & $-16.30$ & $-1.09$ \\
+Pass through $\beta = 0$ & $-8.47$ & 5.14 \\
+Pass through $\beta = 0.36$ & $-7.42$ & 5.97 \\
+Electricity 5\% of operating cost & $-6.44$ & 6.75 \\
+Half hourly instead of monthly & $-17.75$ & $-4.81$ \\
+Incomplete months included & $-13.40$ & 1.68 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What the results mean}
+
+The main lesson is that a firm cannot pick a hedge by looking at price history alone. Price history fixes the position of the line in Figure~\ref{fig:decision}, but the prices sellers actually quote decide which side of the line the firm is on. A purchasing manager can use equation~\ref{eq:qstar} directly. Given a swap quote and a cap quote, the manager estimates the average and variance of capped prices from recent data, computes $q^{*}$, and compares it with the cap premium on offer.
+
+The results also show why variance reduction alone is a poor guide. A swap always removes more variance than a cap, so a ranking based only on variance would always pick the swap. The certainty equivalent also counts the money the cap saves in the low price peak, which can outweigh the extra volatility when the cap premium is low enough.
+
+The same reasoning applies to other inputs whose prices have developed two peaks. As more solar and wind power enter other electricity markets, buyers there may face the same choice between giving up cheap prices with a swap and paying a premium for a cap.
+
+\subsection{Limitations}
+
+This study has several limitations. The swap prices are illustrative because real South Australian contract prices are not public, so the results show how the rule works rather than which contract a real firm was offered. The pass through rate, risk aversion and margin are calibrated from other studies rather than measured for a specific firm. The annual samples are small, so the yearly intervals are imprecise. Finally, the study looks only at the buyer. A seller may have good reasons to charge a higher premium, such as the cost of holding capital against rare extreme spikes, and this paper does not model the seller's side.
+
+\section{Conclusion}
+
+This paper gives an electricity buyer a simple rule for choosing between a price cap and a fixed swap. The highest premium worth paying for a cap equals the swap price, minus the average capped price, minus a penalty for the volatility the cap leaves behind. Using South Australian prices from 2019 to 2024, the break-even premium at a 300 dollar strike is about $-8$ dollars per MWh in the evening and about $+5$ dollars at midday at illustrative swap prices, but both estimates are uncertain and change sign from year to year. No contract is always best. A firm facing prices with two peaks should compare the actual cap premium it is offered with the break-even premium implied by its own swap quote.
+
+\section{AI Acknowledgement}
+
+[To be completed truthfully by the author before submission. IJHSR asks for this form.] During the preparation of this work, the author used Claude (Anthropic) to [describe each use, for example assist with Python code for the analysis pipeline and figures, and \ldots]. After using this tool, the author reviewed and edited the resulting content as necessary and takes full responsibility for the content of the publication.
+
+\section{Acknowledgements}
+
+The author thanks [mentor name] for mentoring and guidance and the Indigo Research Program for resources. Price data were obtained from AEMO NEMWEB. The author has no financial interest in any electricity market or contract.
+
+\section{Data Availability}
+
+All prices are public AEMO dispatch data for South Australia. The Python code that produces every number in this paper is available from the author.
+
+\bibliographystyle{achemso}
+\bibliography{../references}
+
+\section{Authors}
+
+[Optional author bio of up to 50 words.]
+
+\end{document}
