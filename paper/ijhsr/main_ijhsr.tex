@@ -49,6 +49,24 @@ Food manufacturers in South Australia face some of the most volatile wholesale e
 
 Economics, Financial Economics, Hedging, Electricity Markets, Risk Management
 
+\section{Glossary}
+
+\begin{description}\setlength{\itemsep}{1pt}
+\item[Bimodal distribution:] A spread of values with two peaks instead of one.
+\item[Block bootstrap:] A way to measure uncertainty by rebuilding the data many times from randomly drawn runs of consecutive months.
+\item[Break-even cap premium ($q^{*}$):] The highest premium at which a cap is still better than a swap.
+\item[Certainty equivalent:] The guaranteed amount a firm would accept in place of an uncertain one.
+\item[Confidence interval:] A range built so that, across many repeated samples, 95\% of such ranges would contain the true value.
+\item[Fixed price swap:] A contract that fixes the price paid for each unit of electricity in advance.
+\item[Hedging:] Using a contract to reduce the effect of price changes on a firm's cash flow.
+\item[Megawatt hour (MWh):] A unit of electrical energy, equal to one megawatt used for one hour.
+\item[Pass through:] The share of a cost increase a firm can recover by raising its own prices.
+\item[Premium:] The upfront fee paid for a price cap.
+\item[Price cap:] A contract under which the firm never pays more than a set price, called the strike.
+\item[Risk aversion ($\eta$):] How strongly a firm dislikes uncertainty in its cash flow.
+\item[Variance:] A measure of how widely values are spread around their average.
+\end{description}
+
 \section{Introduction}
 
 Electricity is a large and unpredictable cost for South Australian food manufacturers. Food manufacturers operated on a profit margin of about 4.3\% in the 2023 financial year, and energy makes up roughly 15\% of their operating cost.\cite{oxfordeconomics_afgc_energy_investment_2025,energygov_food_beverage_manufacturing} At that margin, energy absorbs about 14\% of revenue, so a 25\% rise in the electricity bill alone would cut the margin from 4.3\% to about 0.7\%. These firms also struggle to pass higher costs on to customers, because a small number of large supermarket chains buy most of their output and renegotiate prices only every six to twelve months.\cite{accc_supermarkets_interim_2024,accc_supermarkets_reforms_2025} A price spike therefore lands directly on the firm's cash flow.
@@ -57,7 +75,9 @@ The South Australian wholesale market makes this problem unusual. The region get
 
 A firm that wants protection has two common choices. A fixed price swap locks in one price for every unit of electricity, so the bill never moves. A price cap sets a ceiling, called the strike, and the firm pays the market price or the strike, whichever is lower, plus an upfront fee called the premium. The swap removes the bad spikes but also gives up the cheap and negative prices. The cap removes only the spikes. When prices have two peaks, this difference matters, because a large share of the firm's savings sits in the low peak that a swap throws away.
 
-Most past work compares hedges by how much they reduce the variance of costs or by their expected cost.\cite{yoon_2000,bessembinder_lemmon_2002,schwenen_neuhoff_2024} Neither measure fully captures what the low peak is worth to the buyer and what the remaining spikes cost it. This paper instead compares the two contracts with a certainty equivalent, a single number that adds up the average cash flow and a penalty for its volatility. The goal is a practical rule. For any swap price, the rule gives the most a firm should pay for a cap. The rest of the paper reviews why firms hedge, builds the rule step by step with a worked example, estimates it with six years of South Australian price data, and explains what the results do and do not show.
+Most past work compares hedges by how much they reduce the variance of costs or by their expected cost.\cite{yoon_2000,bessembinder_lemmon_2002,schwenen_neuhoff_2024} Neither measure fully captures what the low peak is worth to the buyer and what the remaining spikes cost it. This paper instead compares the two contracts with a certainty equivalent, a single number that adds up the average cash flow and a penalty for its volatility. The goal is a practical rule. For any swap price, the rule gives the most a firm should pay for a cap. The rest of the paper reviews earlier work, builds the rule step by step with a worked example, estimates it with six years of South Australian price data, and explains what the results do and do not show.
+
+\section{Literature Review}
 
 \subsection{Why firms hedge at all}
 

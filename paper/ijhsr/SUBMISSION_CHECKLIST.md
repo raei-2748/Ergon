@@ -4,7 +4,7 @@ Journal: IJHSR – Business and Social Sciences (https://ijhsr.terrajournals.org
 Build: `pdflatex -jobname=Wang_Ray main_ijhsr.tex`, `bibtex Wang_Ray`, then `pdflatex` twice. Figures: `python paper/ijhsr/make_ijhsr_figures.py` from the repo root.
 
 ## Already done in the draft
-- Required headings in template order: Abstract, Keywords, Introduction, Methods, Results and Discussion, Conclusion, AI Acknowledgement, Acknowledgements, References, Authors.
+- Required headings in template order: Abstract, Keywords, Glossary, Introduction, Literature Review, Methods, Results and Discussion, Conclusion, AI Acknowledgement, Acknowledgements, References, Authors.
 - Abstract is one paragraph, 197 words, no citations.
 - Five keywords, general field first, then subfield, separated by commas.
 - Arial-style 10 pt body, bold 14 pt headings, bold italic 12 pt subheadings, single spacing, 9 pages (limit 15).
