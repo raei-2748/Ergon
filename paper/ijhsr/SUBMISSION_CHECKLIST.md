@@ -5,9 +5,9 @@ Build: `pdflatex -jobname=Wang_Ray main_ijhsr.tex`, `bibtex Wang_Ray`, then `pdf
 
 ## Already done in the draft
 - Required headings in template order: Abstract, Keywords, Glossary, Introduction, Literature Review, Methods, Results and Discussion, Conclusion, AI Acknowledgement, Acknowledgements, References, Authors.
-- Abstract is one paragraph, 197 words, no citations.
+- Abstract is one paragraph, 192 words, no citations.
 - Five keywords, general field first, then subfield, separated by commas.
-- Arial-style 10 pt body, bold 14 pt headings, bold italic 12 pt subheadings, single spacing, 9 pages (limit 15).
+- Arial-style 10 pt body, bold 14 pt headings, bold italic 12 pt subheadings, single spacing, 10 pages (limit 15).
 - Superscript numbered citations after punctuation, numbered in order of first use, ranges compressed (e.g. 3–5), ACS style with DOIs.
 - Every figure and table is cited in the text, captions lead with the main finding, figure captions include a creation statement naming Python, matplotlib and Claude.
 - Table captions above tables, figure captions below figures.
