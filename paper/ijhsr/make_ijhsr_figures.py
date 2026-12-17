@@ -9,11 +9,17 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
+import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent / "figures"
 OUT.mkdir(exist_ok=True)
+
+sys.path.insert(0, str(ROOT))
+from pipeline.config import ResearchConfig  # noqa: E402
+from pipeline.data import audit_prices  # noqa: E402
 
 results = pd.read_csv(ROOT / "results" / "boundary_results.csv")
 
@@ -59,6 +65,24 @@ handles, labels = axes[0].get_legend_handles_labels()
 fig.legend(handles, labels, loc="lower center", ncol=2, fontsize=8, frameon=False)
 fig.tight_layout(rect=(0, 0.07, 1, 1))
 fig.savefig(OUT / "fig2_decision_rule.png", dpi=300)
+
+# Figure 1: price distribution by window, drawn from the pipeline's cleaned prices.
+config = ResearchConfig.default(ROOT)
+prices = audit_prices(config).prices
+fig, axes = plt.subplots(1, 2, figsize=(7, 3.0), sharey=True)
+bins = np.linspace(-200, 800, 81)
+for ax, (regime, title), color in zip(axes, panels, ("#cc7040", "#4d86bd")):
+    hours = config.regime_hours(regime)
+    values = prices.loc[prices["hour"].isin(hours), "rrp"].to_numpy(dtype=float)
+    ax.hist(np.clip(values, -200, 800), bins=bins, log=True, color=color, edgecolor="none")
+    ax.axvline(0, ls="--", lw=0.9, color="black")
+    ax.axvline(300, ls=":", lw=1.2, color="black")
+    ax.text(310, 2000, "Strike", fontsize=7)
+    ax.set_title(title, fontsize=9)
+    ax.set_xlabel("Price (AUD/MWh)")
+axes[0].set_ylabel("Number of half hours (log scale)")
+fig.tight_layout()
+fig.savefig(OUT / "fig1_bimodal.png", dpi=300)
 
 # Worked example: three stylised months, strike 300, headline exposure loading.
 alpha, beta, p0, eta = 0.14355, 0.08, float(grid.reference_price_aud_per_mwh.iloc[0]), 1.0

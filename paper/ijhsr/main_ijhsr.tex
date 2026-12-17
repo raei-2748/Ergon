@@ -31,6 +31,8 @@
 \setlength{\bibsep}{2pt}
 
 \begin{document}
+% Load the ACS style settings (article titles, DOIs) without a citation warning.
+\makeatletter\immediate\write\@auxout{\string\citation{achemso-control}}\makeatother
 
 {\fontsize{16}{19}\bfseries Choosing Between a Price Cap and a Fixed Swap When Electricity Prices Have Two Peaks\par}
 \vspace{8pt}
@@ -41,7 +43,7 @@ Ray Wang (student)\textsuperscript{1*}, [Mentor name] (mentor)\textsuperscript{2
 
 \section{Abstract}
 
-Food manufacturers in South Australia face some of the most volatile wholesale electricity prices in Australia, and their thin profit margins leave little room to absorb price spikes. They can protect themselves with a fixed price swap, which removes all price movement, or with a price cap, which removes only prices above a chosen strike while keeping the benefit of low and negative prices. This study asks how much a firm should be willing to pay for a cap instead of a swap. Using a certainty equivalent that rewards higher average cash flow and penalizes cash flow volatility, I derive a simple formula for the break-even cap premium, the highest premium at which the cap is still the better choice. I estimate it with South Australian half hourly prices from 2019 to 2024, which show two distinct price peaks. At a strike of 300 Australian dollars per megawatt hour, the break-even premium is about $-8$ dollars in the evening and $+5$ dollars at midday under illustrative swap quotes, but both 95\% confidence intervals include zero and the sign changes from year to year. The results show that no hedge is always best and that the choice depends on the contract prices the firm is offered.
+Food manufacturers in South Australia face some of the most volatile wholesale electricity prices in Australia, and their thin profit margins leave little room to absorb price spikes. They can hedge with a fixed price swap, which removes all price movement, or with a price cap, which removes only prices above a chosen strike while keeping the benefit of low and negative prices. This study asks how much a firm should be willing to pay for a cap instead of a swap. Using a certainty equivalent that rewards higher average cash flow and penalizes volatility, I derive a simple formula for the break-even cap premium, the highest premium at which the cap is still the better choice. I estimate it with South Australian half hourly prices from 2019 to 2024, which show two distinct price peaks. At a strike of 300 Australian dollars per megawatt hour, the break-even premium is about $-8$ dollars in the evening and $+5$ dollars at midday under illustrative swap prices, but both 95\% confidence intervals include zero and the sign changes from year to year. No hedge is always best, and the choice depends on the contract prices the firm is offered.
 
 \section{Keywords}
 
@@ -63,7 +65,7 @@ In a world without frictions, a firm would gain nothing from hedging, because it
 
 \subsection{What is missing}
 
-Electricity hedging research usually uses a mean variance rule, which trades expected profit against variance.\cite{yoon_2000,bessembinder_lemmon_2002} Prices in electricity markets tend to return to normal after a spike, but the spikes themselves are large and frequent.\cite{deng_2000,huisman_mahieu_2003} The closest earlier study applies several utility functions to energy hedging, but it looks at how many futures contracts a trader should hold, not at which contract a buyer should choose.\cite{cotter_hanly_2012} Australian studies also show that swaps and similar contracts often reduce risk less than their size suggests, and that South Australian contract markets are thin.\cite{pena_etal_2024,flottmann_wild_todorova_2024,flottmann_simshauser_2025} Only about 0.3 units of contracts trade in South Australia for every unit of electricity demand, against about 6.4 for the national market as a whole.\cite{aer_soem_2024} To my knowledge, no study gives an electricity buyer a simple pricing rule for choosing between a cap and a swap when prices have two peaks. That is the gap this paper aims to fill.
+Electricity hedging research usually uses a mean variance rule, which trades expected profit against variance.\cite{yoon_2000,bessembinder_lemmon_2002} Prices in electricity markets tend to return to normal after a spike, but the spikes themselves are large and frequent.\cite{deng_2000,huisman_mahieu_2003} The closest earlier study applies several utility functions to energy hedging, but it looks at how many futures contracts a trader should hold, not at which contract a buyer should choose.\cite{cotter_hanly_2012} Australian studies also show that swaps and similar contracts often reduce risk less than their size suggests, and that South Australian contract markets are thin.\cite{pena_etal_2024,flottmann_wild_todorova_2024,flottmann_simshauser_2025} Only about 0.3 units of contracts trade in South Australia for every unit of electricity demand, against about 6.4 for the national market as a whole.\cite{aer_soem_2024} To my knowledge, no study gives an electricity buyer a simple pricing rule for choosing between a cap and a swap when prices have two peaks. That is the gap this paper aims to fill. This paper therefore asks how much a South Australian food manufacturer should be willing to pay for a price cap instead of a fixed swap, and whether the answer differs between the evening and midday price windows.
 
 \section{Methods}
 
@@ -125,7 +127,7 @@ Cap ($\min(P,300) + 10$) & $-10$ & 90 & 310 & 130 \\
 
 \subsection{Data}
 
-I use the public half hourly wholesale price series for South Australia published by the Australian Energy Market Operator (AEMO), from January 2019 to December 2024. The raw file has 104{,}660 rows. I removed exact duplicate rows and dropped all 76 rows at 38 timestamps where two different prices were reported for the same time, since the source does not say which one is correct. None of these fell inside the two time windows studied.
+I use the public half hourly wholesale price series for South Australia published by the Australian Energy Market Operator (AEMO) on its NEMWEB data portal, from January 2019 to December 2024.\cite{aemo_nemweb_dispatch} The raw file has 104{,}660 rows. I removed exact duplicate rows and dropped all 76 rows at 38 timestamps where two different prices were reported for the same time, since the source does not say which one is correct. None of these fell inside the two time windows studied.
 
 I study two daily windows. The evening peak runs from 16:00 to 20:59, when solar output fades and spikes are common. The midday window runs from 10:00 to 14:59, when solar output is highest and prices are often negative. For each window I add up the capped half hourly prices into calendar months, since firms budget and pay bills monthly, and I keep only months with no missing data. This leaves 66 complete months for the evening and 69 for midday.
 
@@ -134,7 +136,7 @@ Figure~\ref{fig:bimodal} shows the price distribution in each window, and Table~
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_bimodal.png}
-\caption{South Australian wholesale prices have a cluster near or below zero and a long tail of spikes in both windows, 2019 to 2024. Bars count half hourly prices on a log scale, clipped to $-200$ to 800 dollars per MWh for display. The dashed line marks zero and the dotted line marks the 300 dollar strike. Created in Python (matplotlib) from AEMO data with code written with assistance from Claude (Anthropic).}
+\caption{South Australian wholesale prices have a cluster near or below zero and a long tail of spikes in both windows, 2019 to 2024. Bars count half hourly prices on a log scale; prices below $-200$ or above 800 dollars per MWh are shown in the end bars. The dashed line marks zero and the dotted line marks the 300 dollar strike. Created in Python (matplotlib) from AEMO data with code written with assistance from Claude (Anthropic).}
 \label{fig:bimodal}
 \end{figure}
 
@@ -164,7 +166,7 @@ South Australian contract prices are not publicly available, so I use illustrati
 
 \subsection{Measuring uncertainty}
 
-Six years of monthly data is a small sample, so I use a bootstrap to measure how much $q^{*}$ could change by chance. The computer builds 2{,}000 new six year histories by drawing blocks of three consecutive months from the real data, with replacement, and recalculates $q^{*}$ each time. Using blocks keeps the pattern of neighboring months together. The middle 95\% of the 2{,}000 results forms the confidence interval.
+Six years of monthly data is a small sample, so I use a bootstrap to measure how much $q^{*}$ could change by chance. The computer builds 2{,}000 new six year histories by drawing blocks of three consecutive months from the real data, with replacement, and recalculates $q^{*}$ each time. Using blocks keeps the pattern of neighboring months together. The middle 95\% of the 2{,}000 results forms the confidence interval. All calculations were done in Python 3.12 with pandas 2.2.3 and NumPy 2.3.5, and all figures were drawn with matplotlib 3.10.8.
 
 \section{Results and Discussion}
 
@@ -264,7 +266,7 @@ The author thanks [mentor name] for mentoring and guidance and the Indigo Resear
 All prices are public AEMO dispatch data for South Australia. The Python code that produces every number in this paper is available from the author.
 
 \bibliographystyle{achemso}
-\bibliography{../references}
+\bibliography{references_ijhsr}
 
 \section{Authors}
 
